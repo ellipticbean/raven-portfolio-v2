@@ -13,97 +13,138 @@ type Track = {
   timestamp?: string | number;
 };
 
-type Feed = { tracks?: Track[] };
+type Feed = { tracks?: Track[]; scrobbles?: number; error?: string };
 
-function timeLabel(timestamp?: string | number) {
-  if (!timestamp) return "Last scrobble";
-  // Last.fm timestamps are often Unix seconds; ISO strings and millisecond values are also supported.
-  const date = typeof timestamp === "number" && timestamp < 10_000_000_000
-    ? new Date(timestamp * 1000)
-    : new Date(timestamp);
-  if (Number.isNaN(date.getTime())) return "Last scrobble";
-  return date.toLocaleString([], {
-    month: "short",
-    day: "numeric",
-    hour: "numeric",
-    minute: "2-digit",
-  });
+const PROFILE = "https://www.last.fm/user/MintyCorpse";
+
+function ago(timestamp?: string | number) {
+  if (!timestamp) return "";
+  const ms =
+    typeof timestamp === "number" && timestamp < 10_000_000_000
+      ? timestamp * 1000
+      : new Date(timestamp).getTime();
+  if (Number.isNaN(ms)) return "";
+  const mins = Math.round((Date.now() - ms) / 60000);
+  if (mins < 1) return "just now";
+  if (mins < 60) return `${mins}m ago`;
+  const hours = Math.round(mins / 60);
+  if (hours < 24) return `${hours}h ago`;
+  const days = Math.round(hours / 24);
+  return `${days}d ago`;
 }
 
 export default function LastFmStatus() {
-  const [track, setTrack] = useState<Track | null>(null);
+  const [feed, setFeed] = useState<Feed | null>(null);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(false);
-  const [updatedAt, setUpdatedAt] = useState("");
+  const [error, setError] = useState<"" | "offline" | "setup">("");
 
   const refresh = useCallback(async () => {
     try {
-      const response = await fetch("https://raven.ellipticbean.workers.dev/api/lastfm", {
-        cache: "no-store",
-      });
-      if (!response.ok) throw new Error("Last.fm request failed");
+      const response = await fetch("/api/lastfm", { cache: "no-store" });
       const data = (await response.json()) as Feed;
-      if (!Array.isArray(data.tracks) || data.tracks.length === 0) {
-        setTrack(null);
-        setError(true);
+      if (!response.ok || !data.tracks?.length) {
+        setError(data.error === "not_configured" ? "setup" : "offline");
       } else {
-        const current = data.tracks.find((item) => item.nowPlaying) ?? data.tracks[0];
-        setTrack(current);
-        setError(false);
+        setFeed(data);
+        setError("");
       }
-      setUpdatedAt(new Date().toLocaleTimeString([], { hour: "numeric", minute: "2-digit" }));
     } catch {
-      setError(true);
+      setError("offline");
     } finally {
       setLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    // Defer the initial request out of the effect body to avoid a synchronous
-    // state-update cascade while still fetching as soon as the component mounts.
-    const initialRefresh = window.setTimeout(() => void refresh(), 0);
+    const first = window.setTimeout(() => void refresh(), 0);
     const interval = window.setInterval(() => void refresh(), 60_000);
     return () => {
-      window.clearTimeout(initialRefresh);
+      window.clearTimeout(first);
       window.clearInterval(interval);
     };
   }, [refresh]);
 
-  const playing = Boolean(track?.nowPlaying);
+  const tracks = feed?.tracks ?? [];
+  const current = tracks.find((t) => t.nowPlaying) ?? tracks[0];
+  const recent = tracks.filter((t) => t !== current).slice(0, 4);
+  const playing = Boolean(current?.nowPlaying);
 
   return (
-    <section aria-label="Listening status" className="retro-music-panel mt-6">
+    <section aria-label="Listening status" className="retro-music-panel mt-6" data-reveal>
       <div className="retro-music-heading mono">
         <span>♫ LAST.FM / LISTENING LOG</span>
-        <span className="retro-music-live">{playing ? "● NOW PLAYING" : "○ RECENT SCROBBLE"}</span>
+        <span className="retro-music-live">
+          {playing ? "● NOW PLAYING" : "○ RECENTLY PLAYED"}
+          {feed?.scrobbles ? ` · ${feed.scrobbles.toLocaleString()} SCROBBLES` : ""}
+        </span>
       </div>
-      {loading ? (
-        <p className="retro-music-empty">Checking the listening log…</p>
-      ) : error || !track ? (
+
+      {loading && !feed ? (
+        <p className="retro-music-empty">Checking what&apos;s on…</p>
+      ) : error && !feed ? (
         <div className="retro-music-content">
           <div className="retro-music-art retro-music-art-empty" aria-hidden="true">♫</div>
           <div>
-            <p className="retro-music-title">Listening status unavailable</p>
-            <p className="retro-music-meta">The Last.fm feed couldn&apos;t be reached. It will retry automatically.</p>
+            <p className="retro-music-title">Can&apos;t see what I&apos;m listening to right now</p>
+            <p className="retro-music-meta">
+              Last.fm isn&apos;t answering. In the meantime, my{" "}
+              <a href={PROFILE} target="_blank" rel="noreferrer">profile is over here</a>.
+            </p>
           </div>
         </div>
-      ) : (
-        <a className="retro-music-content" href={track.url || "https://www.last.fm/user/MintyCorpse"} target="_blank" rel="noreferrer">
-          {track.albumArt ? (
-            <Image className="retro-music-art" src={track.albumArt} alt="" width={72} height={72} unoptimized />
-          ) : (
-            <div className="retro-music-art retro-music-art-empty" aria-hidden="true">♫</div>
+      ) : current ? (
+        <div className="retro-music-body">
+          <a className="retro-music-content" href={current.url || PROFILE} target="_blank" rel="noreferrer">
+            {current.albumArt ? (
+              <Image
+                className={`retro-music-art ${playing ? "is-spinning" : ""}`}
+                src={current.albumArt}
+                alt=""
+                width={72}
+                height={72}
+                unoptimized
+              />
+            ) : (
+              <div className="retro-music-art retro-music-art-empty" aria-hidden="true">♫</div>
+            )}
+            <div className="retro-music-details">
+              <p className="retro-music-title">{current.name || "Unknown track"}</p>
+              <p className="retro-music-meta">
+                {current.artist || "Unknown artist"}
+                {current.album ? ` · ${current.album}` : ""}
+              </p>
+              <p className="retro-music-time">
+                {playing ? "Playing right now" : `Played ${ago(current.timestamp)}`}
+              </p>
+            </div>
+            {playing && (
+              <span className="retro-music-bars" aria-label="Currently playing">
+                <i /><i /><i /><i />
+              </span>
+            )}
+          </a>
+
+          {recent.length > 0 && (
+            <ol className="retro-music-recent">
+              {recent.map((t, i) => (
+                <li key={`${t.name}-${t.timestamp ?? i}`}>
+                  <a href={t.url || PROFILE} target="_blank" rel="noreferrer">
+                    <span className="retro-music-recent-name">{t.name}</span>
+                    <span className="retro-music-recent-artist">{t.artist}</span>
+                    <span className="retro-music-recent-time mono">{ago(t.timestamp)}</span>
+                  </a>
+                </li>
+              ))}
+            </ol>
           )}
-          <div className="retro-music-details">
-            <p className="retro-music-title">{track.name || "Unknown track"}</p>
-            <p className="retro-music-meta">{track.artist || "Unknown artist"}{track.album ? ` · ${track.album}` : ""}</p>
-            <p className="retro-music-time">{playing ? "Playing right now" : `Last scrobbled ${timeLabel(track.timestamp)}`}</p>
-          </div>
-          {playing && <span className="retro-music-bars" aria-label="Currently playing"><i /><i /><i /><i /></span>}
-        </a>
-      )}
-      <p className="retro-music-updated mono">{updatedAt ? `UPDATED ${updatedAt}` : "AUTO-REFRESH: 60 SEC"} · <button type="button" onClick={() => { setLoading(true); void refresh(); }}>refresh</button></p>
+        </div>
+      ) : null}
+
+      <p className="retro-music-updated mono">
+        AUTO-REFRESH: 60 SEC ·{" "}
+        <button type="button" onClick={() => void refresh()}>refresh</button> ·{" "}
+        <a href={PROFILE} target="_blank" rel="noreferrer">full profile ↗</a>
+      </p>
     </section>
   );
 }

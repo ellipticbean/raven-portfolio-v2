@@ -1,19 +1,24 @@
 import Image from "next/image";
+import Link from "next/link";
 import CommandPaletteLauncher from "@/components/CommandPaletteLauncher";
 import SkillsExplorer from "@/components/SkillsExplorer";
 import ActivityTimeline from "@/components/ActivityTimeline";
 import LiveProjectStatus from "@/components/LiveProjectStatus";
-import Terminal from "@/components/Terminal";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import ThemeToggle from "@/components/ThemeToggle";
 import LastFmStatus from "@/components/LastFmStatus";
 import ProjectFolders from "@/components/ProjectFolders";
+import Fireflies from "@/components/Fireflies";
+import RevealOnScroll from "@/components/RevealOnScroll";
+import TaskbarClock from "@/components/TaskbarClock";
 import { projects } from "@/data/projects";
 
 
 export default function Home() {
   return (
     <main className="min-h-screen overflow-hidden">
+      <Fireflies />
+      <RevealOnScroll />
       <header className="page-container retro-site-header flex h-20 items-center justify-between">
         <a
           href="#top"
@@ -42,12 +47,6 @@ export default function Home() {
             className="transition-colors hover:text-white"
           >
             Activity
-          </a>
-          <a
-            href="#terminal"
-            className="transition-colors hover:text-white"
-          >
-            Terminal
           </a>
           <a
             href="#about"
@@ -120,6 +119,10 @@ export default function Home() {
                 I build bots, web tools, and small projects for oddly specific
                 problems... now that my degree is obsolete :)
               </p>
+              <Link className="retro-now-building mono" href="/projects/s4-mod-toolkit">
+                <span className="retro-now-dot" aria-hidden="true" />
+                just released: S4 Mod Toolkit ↗
+              </Link>
               <div className="retro-profile-actions">
                 <a className="retro-profile-button primary" href="#projects">
                   open projects
@@ -147,7 +150,7 @@ export default function Home() {
         id="projects"
         className="page-container border-t border-[var(--border)] py-28"
       >
-        <div className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+        <div data-reveal className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
           <div>
             <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
               C:\\Users\\Raven\\Projects
@@ -166,14 +169,17 @@ export default function Home() {
 
         <ProjectFolders projects={projects} />
       </section>
-      <SkillsExplorer />
-      <ActivityTimeline />
-      <Terminal />
+      <div data-reveal>
+        <SkillsExplorer />
+      </div>
+      <div data-reveal>
+        <ActivityTimeline />
+      </div>
       <section
         id="about"
         className="page-container border-t border-[var(--border)] py-28"
       >
-        <div className="grid gap-12 lg:grid-cols-2">
+        <div data-reveal className="grid gap-12 lg:grid-cols-2">
           <div>
             <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
               C:\\Users\\Raven\\About
@@ -204,7 +210,7 @@ export default function Home() {
         id="contact"
         className="page-container border-t border-[var(--border)] py-28"
       >
-        <div className="glass-panel relative overflow-hidden rounded-[var(--radius-xl)] p-8 sm:p-12">
+        <div data-reveal className="glass-panel relative overflow-hidden rounded-[var(--radius-xl)] p-8 sm:p-12">
           <div className="absolute right-0 top-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-accent opacity-10 blur-[90px]" />
 
           <div className="relative max-w-2xl">
@@ -238,9 +244,11 @@ export default function Home() {
         </div>
       </section>
 
-      <footer className="page-container flex flex-col gap-4 border-t border-[var(--border)] py-8 text-xs text-[var(--text-muted)] sm:flex-row sm:items-center sm:justify-between">
-        <p>Built by Raven.</p>
-        <p className="mono">RAVEN.EXE // HANDMADE ON THE INTERNET ✦</p>
+      <footer className="page-container retro-taskbar">
+        <a href="#top" className="retro-start mono">▣ start</a>
+        <span className="retro-taskbar-item mono">raven.exe</span>
+        <span className="retro-taskbar-note">Built by Raven. Handmade on the internet ✦</span>
+        <TaskbarClock />
       </footer>
     </main>
   );
