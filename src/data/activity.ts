@@ -10,6 +10,16 @@ export type ActivityItem = {
 
 export const activity: ActivityItem[] = [
   {
+    date: "2026-12-07",
+    type: "release",
+    title: "S4 Mod Toolkit released",
+    description:
+      "Put out a free Sims 4 mod manager that tracks mods from any site, with a health check, conflict finder, profiles, a 50/50 finder and a first-run walkthrough.",
+    project: "S4 Mod Toolkit",
+    version: "v1.2.1",
+    href: "/projects/s4-mod-toolkit",
+  },
+  {
     date: "2026-10-12",
     type: "release",
     title: "Scrobble City public beta launched",

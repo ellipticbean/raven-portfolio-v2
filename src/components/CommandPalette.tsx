@@ -27,10 +27,12 @@ const commands = [
     action: () => document.querySelector("#activity")?.scrollIntoView(),
   },
   {
-    name: "Terminal",
-    description: "Explore the portfolio through the interactive terminal",
-    shortcut: ">",
-    action: () => document.querySelector("#terminal")?.scrollIntoView(),
+    name: "S4 Mod Toolkit",
+    description: "My newest project: a free Sims 4 mod manager",
+    shortcut: "M",
+    action: () => {
+      window.location.href = "/projects/s4-mod-toolkit";
+    },
   },
   {
     name: "About",

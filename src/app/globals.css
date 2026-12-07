@@ -730,25 +730,7 @@ html:not([data-theme="light"]) body {
   }
 }
 
-/* Retro Last.fm widget and expandable project folders */
-.retro-music-panel{margin-top:1.5rem;overflow:hidden;border:1px solid #456b43;border-radius:12px;background:linear-gradient(135deg,#142e20,#0b1710);color:#f5f0d8}
-.retro-music-heading{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem;padding:12px 16px;border-bottom:1px solid #34543a;color:#b8d39e;font-size:10px;letter-spacing:.1em}
-.retro-music-live,.retro-music-time{color:#f3a34b}
-.retro-music-content{display:flex;align-items:center;gap:14px;padding:16px;color:inherit}
-a.retro-music-content:hover{background:#ffffff08}
-.retro-music-art{flex:0 0 72px;width:72px;height:72px;border:1px solid #8d6337;border-radius:5px;object-fit:cover}
-.retro-music-art-empty{display:grid;place-items:center;background:#213b29;color:#f3a34b;font-size:30px}
-.retro-music-details{min-width:0;flex:1}
-.retro-music-title{overflow-wrap:anywhere;color:#fff8df;font-size:15px;font-weight:700}
-.retro-music-meta,.retro-music-time{margin-top:4px;color:#bdcbb6;font-size:12px;line-height:1.5}
-.retro-music-time{color:#f3a34b}
-.retro-music-empty{padding:18px 16px;color:#bdcbb6;font-size:13px}
-.retro-music-updated{padding:0 16px 12px;color:#81937a;font-size:9px;letter-spacing:.06em}
-.retro-music-updated button{color:#f3a34b;text-decoration:underline;text-underline-offset:3px}
-.retro-music-bars{display:flex;height:28px;align-items:end;gap:3px;padding:0 4px}
-.retro-music-bars i{width:4px;height:45%;border-radius:2px;background:#f3a34b;animation:retro-music-bounce .75s ease-in-out infinite alternate}
-.retro-music-bars i:nth-child(2){height:90%;animation-delay:.18s}.retro-music-bars i:nth-child(3){height:60%;animation-delay:.35s}.retro-music-bars i:nth-child(4){height:75%;animation-delay:.1s}
-@keyframes retro-music-bounce{to{height:25%}}
+/* Expandable project folders */
 .retro-project-folder{overflow:hidden;border:1px solid var(--border);border-radius:14px;background:var(--glass-background);margin-bottom:14px}
 .retro-folder-summary{display:flex;align-items:center;gap:14px;padding:18px 20px;cursor:pointer;list-style:none}
 .retro-folder-summary::-webkit-details-marker{display:none}
@@ -764,5 +746,151 @@ a.retro-music-content:hover{background:#ffffff08}
 .retro-folder-project-description{margin-top:9px;color:var(--text-secondary);font-size:13px;line-height:1.7}
 .retro-folder-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}.retro-folder-tags span{border:1px solid var(--border);border-radius:4px;padding:4px 6px;color:var(--text-muted);font-family:monospace;font-size:9px}
 .retro-folder-link{margin-top:auto;padding-top:18px;color:#f3a34b;font-size:10px;letter-spacing:.1em}
-@media(max-width:640px){.retro-folder-items{grid-template-columns:minmax(0,1fr)}.retro-folder-summary{gap:10px;padding:15px 12px}.retro-folder-description{line-height:1.5}.retro-folder-count{display:none}.retro-music-content{gap:10px;padding:12px}.retro-music-art{flex-basis:58px;width:58px;height:58px}}
-@media(prefers-reduced-motion:reduce){.retro-music-bars i{animation:none}.retro-folder-chevron,.retro-folder-card{transition:none}}
+@media(max-width:640px){.retro-folder-items{grid-template-columns:minmax(0,1fr)}.retro-folder-summary{gap:10px;padding:15px 12px}.retro-folder-description{line-height:1.5}.retro-folder-count{display:none}}
+@media(prefers-reduced-motion:reduce){.retro-folder-chevron,.retro-folder-card{transition:none}}
+
+/* ====================================
+   v2.2 — fireflies, scroll fade-ins, taskbar and polish
+   ==================================== */
+
+/* Fireflies drifting over the forest (dark theme only) */
+.fireflies { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
+.fireflies span {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #f7e08a;
+  box-shadow: 0 0 6px 2px rgba(247, 224, 138, .65), 0 0 18px 6px rgba(242, 160, 84, .25);
+  opacity: 0;
+  animation-name: firefly-drift, firefly-blink;
+  animation-timing-function: ease-in-out, ease-in-out;
+  animation-iteration-count: infinite, infinite;
+  animation-direction: alternate, alternate;
+}
+@keyframes firefly-drift {
+  0% { transform: translate(0, 0); }
+  33% { transform: translate(28px, -40px); }
+  66% { transform: translate(-22px, -16px); }
+  100% { transform: translate(14px, -62px); }
+}
+@keyframes firefly-blink {
+  0%, 30% { opacity: 0; }
+  60%, 100% { opacity: .9; }
+}
+html[data-theme="light"] .fireflies { display: none; }
+
+/* Sections fade up as they scroll into view */
+.reveal-ready [data-reveal] {
+  opacity: 0;
+  transform: translateY(18px);
+  transition: opacity .6s ease, transform .6s ease;
+}
+.reveal-ready [data-reveal].is-visible { opacity: 1; transform: none; }
+
+/* "Just released" link in the profile window */
+.retro-now-building {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 16px;
+  padding: 6px 11px;
+  border: 1px dashed #6b7a45;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, .45);
+  color: #3d4a22;
+  font-size: 11px;
+  letter-spacing: .04em;
+  transition: background var(--transition-fast), transform var(--transition-fast);
+}
+.retro-now-building:hover { background: rgba(255, 255, 255, .8); transform: translateY(-1px); }
+.retro-now-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: #4c9a52;
+  box-shadow: 0 0 0 0 rgba(76, 154, 82, .6);
+  animation: now-pulse 1.8s ease-out infinite;
+}
+@keyframes now-pulse { to { box-shadow: 0 0 0 9px rgba(76, 154, 82, 0); } }
+
+/* NEW badge on folders and cards */
+.retro-new-badge {
+  padding: 3px 7px;
+  border-radius: 4px;
+  background: #f3a34b;
+  color: #1d1a12;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: .12em;
+}
+.retro-folder-summary .retro-new-badge { animation: badge-glow 2.4s ease-in-out infinite; }
+@keyframes badge-glow {
+  50% { box-shadow: 0 0 14px rgba(243, 163, 75, .55); }
+}
+
+/* Project cards: a bit more life on hover */
+.retro-folder-image img { transition: transform .5s ease; }
+.retro-folder-card:hover .retro-folder-image img { transform: scale(1.04); }
+.retro-folder-card:hover { box-shadow: 0 10px 30px rgba(0, 0, 0, .28), 0 0 0 1px rgba(243, 163, 75, .25); }
+.retro-folder-featured { background: linear-gradient(150deg, rgba(243, 163, 75, .09), var(--surface-1) 45%); }
+
+/* Footer as a little retro taskbar */
+.retro-taskbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 40px;
+  margin-bottom: 16px;
+  padding: 8px 10px;
+  border: 1px solid var(--border-strong);
+  border-top: 3px solid var(--accent);
+  border-radius: 9px;
+  background: var(--surface-1);
+  box-shadow: 5px 5px 0 rgba(0, 0, 0, .19);
+  color: var(--text-muted);
+  font-size: 12px;
+}
+.retro-start {
+  padding: 6px 12px;
+  border: 1px solid var(--border-strong);
+  border-radius: 5px;
+  background: var(--accent);
+  color: #1d1a12;
+  font-weight: 700;
+  font-size: 12px;
+}
+.retro-start:hover { background: var(--accent-bright); }
+.retro-taskbar-item {
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  background: var(--surface-2);
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+.retro-taskbar-note { flex: 1; text-align: center; }
+.taskbar-clock {
+  padding: 6px 10px;
+  border: 1px inset var(--border);
+  border-radius: 5px;
+  color: var(--text-secondary);
+  font-size: 11px;
+}
+@media (max-width: 640px) {
+  .retro-taskbar-note, .retro-taskbar-item { display: none; }
+  .retro-taskbar { justify-content: space-between; }
+}
+
+/* Small touches */
+::selection { background: rgba(243, 163, 75, .35); color: #fff8df; }
+html { scrollbar-color: #52644e transparent; }
+::-webkit-scrollbar { width: 11px; }
+::-webkit-scrollbar-thumb { border: 3px solid transparent; border-radius: 8px; background: #52644e padding-box; }
+::-webkit-scrollbar-thumb:hover { background: #f3a34b padding-box; }
+
+@media (prefers-reduced-motion: reduce) {
+  .fireflies { display: none; }
+  .retro-now-dot, .retro-folder-summary .retro-new-badge { animation: none; }
+  .retro-folder-card:hover .retro-folder-image img { transform: none; }
+}

@@ -12,12 +12,13 @@ export type ProjectSection = {
     description: string;
 };
 
-export type ProjectCategory = "Bots" | "Websites" | "Other Projects";
+export type ProjectCategory = "Bots" | "Websites" | "Desktop Apps" | "Other Projects";
 
 export type Project = {
     slug: string;
     category?: ProjectCategory;
     name: string;
+    isNew?: boolean;
     type: string;
     description: string;
     tech: string[];
@@ -43,6 +44,105 @@ export type Project = {
 };
 
 export const projects: Project[] = [
+    {
+        slug: "s4-mod-toolkit",
+        category: "Desktop Apps",
+        name: "S4 Mod Toolkit",
+        isNew: true,
+        type: "Desktop App",
+        description:
+            "A free Sims 4 mod manager that keeps track of mods from any site, not just CurseForge. Comes with a health check, conflict finder, profiles, a 50/50 broken-mod finder and an error log reader.",
+        tech: ["Python", "JavaScript", "HTML/CSS", "GitHub Actions"],
+        status: "Released",
+        summary:
+            "My Mods folder had over 9,000 files and the usual mod manager only knew where the CurseForge ones came from. So I made my own that works with everything.",
+        features: [
+            "On/off switch for every mod, with search, filters and bulk editing",
+            "Works out where each download came from, on any site",
+            "Groups mods by creator so one link covers a whole folder",
+            "Downloads inbox that unzips, sorts and updates mods in place",
+            "Health check with one-click fixes",
+            "Conflict finder for packages and script mods",
+            "Profiles for switching between mod setups",
+            "50/50 finder that does the file moving for you",
+            "Error log reader that points at the likely culprit",
+            "Cache cleaner, backups and a first-run walkthrough",
+        ],
+        problem:
+            "The popular Sims 4 Mod Manager mostly tracks mods installed through CurseForge. Most CC comes from Patreon, Tumblr, TSR and a dozen other places, so a big Mods folder ends up full of files nobody remembers the source of, and finding a broken mod after a patch means a lot of manual folder shuffling.",
+        solution:
+            "S4 Mod Toolkit reads every .package and .ts4script file directly, tracks sources from any website, and wraps the usual troubleshooting chores (health checks, conflicts, the 50/50 method, error logs) into one program. It runs locally and opens in the browser, so it needs nothing but Python, or the prebuilt .exe.",
+        metrics: [
+            { label: "Platform", value: "Windows" },
+            { label: "Tested on", value: "9,457 mods" },
+            { label: "Dependencies", value: "None" },
+            { label: "Price", value: "Free" },
+        ],
+        media: [
+            {
+                src: "/projects/s4-mod-toolkit/my-mods.png",
+                alt: "S4 Mod Toolkit mod list with on/off switches",
+                caption: "Every mod in one list, with its type, creator and source.",
+            },
+            {
+                src: "/projects/s4-mod-toolkit/creators-sources.png",
+                alt: "S4 Mod Toolkit creators and sources screen",
+                caption: "Mods grouped by creator, so one link covers a whole folder.",
+            },
+            {
+                src: "/projects/s4-mod-toolkit/health-check.png",
+                alt: "S4 Mod Toolkit health check results",
+                caption: "The health check finds common problems and fixes most of them in one click.",
+            },
+            {
+                src: "/projects/s4-mod-toolkit/downloads-inbox.png",
+                alt: "S4 Mod Toolkit downloads inbox",
+                caption: "New downloads get unzipped, sorted and installed, or swapped in as updates.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "Reading Sims 4 package files directly",
+                description:
+                    "Parses the DBPF index inside each .package file to tell CAS, build/buy and gameplay mods apart, spot Sims 3 files and broken downloads, and find resources that two mods both override.",
+            },
+            {
+                title: "Source tracking from any site",
+                description:
+                    "Windows keeps a note of the page every download came from. The toolkit reads it, so links fill in automatically whether a mod came from Patreon, TSR or anywhere else.",
+            },
+            {
+                title: "Local web UI with no dependencies",
+                description:
+                    "A small Python server that only listens on 127.0.0.1 behind a random token, with the whole interface in one HTML file. Only the standard library is used.",
+            },
+            {
+                title: "Automatic releases",
+                description:
+                    "A GitHub Actions workflow builds the Windows .exe with PyInstaller and publishes a release whenever the version number changes.",
+            },
+        ],
+        challenges: [
+            {
+                title: "Thousands of files without sources",
+                description:
+                    "Existing mods had lost their download info when they were unzipped. Grouping by creator folder and file-name tag, plus importing what the old mod manager had saved, cut thousands of files down to a few hundred groups.",
+            },
+            {
+                title: "Keeping it fast at 9,000+ mods",
+                description:
+                    "Early versions re-checked every file once per group. Reworking the creator fill-in into a single pass took it from a long freeze to under a second.",
+            },
+        ],
+        lessons: [
+            "Testing against a real, messy Mods folder found problems that clean test data never would.",
+            "Small bits of feedback, like a spinner and a 'Done' message, matter as much as speed.",
+        ],
+        links: [
+            { label: "Download", href: "https://github.com/ellipticbean/S4ModToolkit/releases/latest" },
+            { label: "GitHub", href: "https://github.com/ellipticbean/S4ModToolkit" },
+        ],
+    },
     {
         slug: "scrobble-city",
         category: "Websites",
