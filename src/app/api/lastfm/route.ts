@@ -50,7 +50,7 @@ export async function GET() {
     const recent = (await recentRes.json()) as {
       recenttracks?: { track?: LastFmTrack[] | LastFmTrack };
     };
-    const info = infoRes.ok
+    const info: { user?: { playcount?: string } } = infoRes.ok
       ? ((await infoRes.json()) as { user?: { playcount?: string } })
       : {};
 
