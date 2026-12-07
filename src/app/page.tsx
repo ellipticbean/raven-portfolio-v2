@@ -6,7 +6,6 @@ import ActivityTimeline from "@/components/ActivityTimeline";
 import LiveProjectStatus from "@/components/LiveProjectStatus";
 import ProjectInquiryForm from "@/components/ProjectInquiryForm";
 import ThemeToggle from "@/components/ThemeToggle";
-import LastFmStatus from "@/components/LastFmStatus";
 import ProjectFolders from "@/components/ProjectFolders";
 import Fireflies from "@/components/Fireflies";
 import RevealOnScroll from "@/components/RevealOnScroll";
@@ -136,7 +135,6 @@ export default function Home() {
         </div>
 
 
-        <LastFmStatus />
 
         <details className="retro-status-details">
           <summary className="mono">▸ live project status</summary>
