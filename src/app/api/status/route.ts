@@ -10,6 +10,7 @@ type ProjectStatus = {
     checkedAt: string;
 };
 
+// Bots hosted on Railway: if they don't answer, they're paused rather than broken.
 async function checkHealthProject(
     slug: string,
     url: string,
@@ -33,8 +34,8 @@ async function checkHealthProject(
         if (!response.ok) {
             return {
                 slug,
-                status: "offline",
-                label: "Offline",
+                status: "unknown",
+                label: "Paused",
                 checkedAt,
             };
         }
@@ -59,8 +60,8 @@ async function checkHealthProject(
     } catch {
         return {
             slug,
-            status: "offline",
-            label: "Offline",
+            status: "unknown",
+            label: "Paused",
             checkedAt,
         };
     }
