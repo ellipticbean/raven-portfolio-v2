@@ -9,30 +9,54 @@ export default function RevealOnScroll() {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     const root = document.documentElement;
-    const items = Array.from(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+    const pending = new Set(document.querySelectorAll<HTMLElement>("[data-reveal]"));
+
+    const show = (el: Element) => {
+      el.classList.add("is-visible");
+      pending.delete(el as HTMLElement);
+    };
+
+    // Reveal anything whose top has come into the bottom part of the screen
+    const check = () => {
+      const line = window.innerHeight * 0.95;
+      for (const el of pending) {
+        if (el.getBoundingClientRect().top < line) show(el);
+      }
+      if (!pending.size) stop();
+    };
 
     // Anything already on screen stays put, so nothing flickers on load
-    for (const el of items) {
-      if (el.getBoundingClientRect().top < window.innerHeight) el.classList.add("is-visible");
-    }
+    check();
     root.classList.add("reveal-ready");
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        }
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
-    );
+    const observer: IntersectionObserver | null =
+      "IntersectionObserver" in window
+        ? new IntersectionObserver(
+            (entries, obs) => {
+              for (const entry of entries) {
+                if (entry.isIntersecting) {
+                  show(entry.target);
+                  obs.unobserve(entry.target);
+                }
+              }
+            },
+            { rootMargin: "0px 0px -5% 0px", threshold: 0 }
+          )
+        : null;
+    pending.forEach((el) => observer?.observe(el));
 
-    items.filter((el) => !el.classList.contains("is-visible")).forEach((el) => observer.observe(el));
+    // Plain scroll events as a backup, in case the observer is slow or missing
+    window.addEventListener("scroll", check, { passive: true });
+    window.addEventListener("resize", check);
+
+    function stop() {
+      window.removeEventListener("scroll", check);
+      window.removeEventListener("resize", check);
+    }
 
     return () => {
-      observer.disconnect();
+      observer?.disconnect();
+      stop();
       root.classList.remove("reveal-ready");
     };
   }, []);
