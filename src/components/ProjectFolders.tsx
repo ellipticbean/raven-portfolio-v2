@@ -24,13 +24,8 @@ export default function ProjectFolders({ projects }: { projects: Project[] }) {
 
   return (
     <div className="space-y-4">
-      {populated.map((folder, folderIndex) => (
-        <details
-          key={folder.name}
-          className="retro-project-folder"
-          open={folderIndex === 0 || folder.items.some((project) => project.isNew)}
-          data-reveal
-        >
+      {populated.map((folder) => (
+        <details key={folder.name} className="retro-project-folder" data-reveal>
           <summary className="retro-folder-summary">
             <span className="retro-folder-icon" aria-hidden="true">▰</span>
             <span className="retro-folder-copy">
