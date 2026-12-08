@@ -955,3 +955,17 @@ html { scrollbar-color: #52644e transparent; }
   }
   .retro-file-arrow { grid-column: 3; grid-row: 1; }
 }
+
+/* Headings use OPTICivet Cond (the Sims-style lettering). Body text stays on Geist. */
+@font-face {
+  font-family: "OPTICivet Cond";
+  src: url("/fonts/opticivet-cond.woff") format("woff");
+  font-weight: 400 800;
+  font-display: swap;
+}
+h1, h2, h3, .retro-brand {
+  font-family: "OPTICivet Cond", var(--font-geist-sans), Arial, sans-serif;
+  font-weight: 500;
+  letter-spacing: .01em;
+}
+.retro-profile-copy h1 { font-weight: 500; letter-spacing: .01em; }
