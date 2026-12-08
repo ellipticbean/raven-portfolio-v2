@@ -118,9 +118,9 @@ export default function Home() {
                 I build bots, web tools, and small projects for oddly specific
                 problems... now that my degree is obsolete :)
               </p>
-              <Link className="retro-now-building mono" href="/projects/s4-mod-toolkit">
+              <Link className="retro-now-building mono" href="/projects/sims-challenge-roller">
                 <span className="retro-now-dot" aria-hidden="true" />
-                just released: S4 Mod Toolkit ↗
+                just released: Sims Challenge Roller ↗
               </Link>
               <div className="retro-profile-actions">
                 <a className="retro-profile-button primary" href="#projects">

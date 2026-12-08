@@ -10,6 +10,15 @@ export type ActivityItem = {
 
 export const activity: ActivityItem[] = [
   {
+    date: "2026-12-08",
+    type: "release",
+    title: "Sims Challenge Roller launched",
+    description:
+      "Put out a free web page that rolls random Sims 4 challenges: a Sim, a legacy, a build or a classic challenge, with keep and reroll on every line and room for your own mods.",
+    project: "Sims Challenge Roller",
+    href: "/projects/sims-challenge-roller",
+  },
+  {
     date: "2026-12-07",
     type: "release",
     title: "S4 Mod Toolkit released",
