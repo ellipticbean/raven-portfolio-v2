@@ -98,14 +98,14 @@ export default function Home() {
           <div className="retro-profile-grid">
             <div className="retro-avatar-wrap">
               <Image
-                src="/avatar.png"
-                alt="Illustrated avatar of Raven with brown hair, glasses, and a dark outfit"
+                src="/avatar_by_sunnycore.png"
+                alt="Illustrated avatar of Raven sitting with a peace sign, wearing gold glasses, a black turtleneck and sneakers"
                 width={320}
                 height={320}
                 priority
                 className="retro-avatar"
               />
-              <span className="mono retro-avatar-caption">avatar.png</span>
+              <span className="mono retro-avatar-caption">avatar_by_sunnycore.png</span>
             </div>
 
             <div className="retro-profile-copy">
