@@ -94,6 +94,43 @@ async function checkLiveProject(
     }
 }
 
+// For downloadable apps: is there a published release on GitHub?
+// github.com/OWNER/REPO/releases/latest redirects to /releases/tag/vX.Y.Z when one exists.
+async function checkGitHubRelease(
+    slug: string,
+    repo: string,
+    checkedAt: string
+): Promise<ProjectStatus> {
+    try {
+        const response = await fetch(`https://github.com/${repo}/releases/latest`, {
+            redirect: "manual",
+            cache: "no-store",
+            headers: { "User-Agent": "raven-portfolio-status" },
+            signal: AbortSignal.timeout(5000),
+        });
+        const location = response.headers.get("location") ?? "";
+        const tag = location.match(/\/releases\/tag\/([^/?#]+)/)?.[1];
+
+        if (tag) {
+            return {
+                slug,
+                status: "live",
+                label: `Released ${decodeURIComponent(tag)}`,
+                checkedAt,
+            };
+        }
+
+        return {
+            slug,
+            status: response.ok ? "live" : "unknown",
+            label: response.ok ? "Released" : "No release yet",
+            checkedAt,
+        };
+    } catch {
+        return { slug, status: "unknown", label: "Unknown", checkedAt };
+    }
+}
+
 export async function GET() {
     const checkedAt = new Date().toISOString();
 
@@ -102,6 +139,8 @@ export async function GET() {
         tf2Status,
         gameNightStatus,
         scrobbleStatus,
+        gardenStatus,
+        toolkitStatus,
     ] = await Promise.all([
         checkHealthProject(
             "creator-commission-manager",
@@ -125,10 +164,24 @@ export async function GET() {
             "Live Beta",
             checkedAt
         ),
+        checkLiveProject(
+            "scrobble-garden",
+            "https://ellipticbean.github.io/scrobble-garden/",
+            "Live",
+            checkedAt
+        ),
+        checkGitHubRelease(
+            "s4-mod-toolkit",
+            "ellipticbean/S4ModToolkit",
+            checkedAt
+        ),
     ]);
 
     const statuses: ProjectStatus[] = [
+        toolkitStatus,
         scrobbleStatus,
+        gardenStatus,
+        { slug: "melo", status: "unknown", label: "In Development", checkedAt },
         commissionStatus,
         tf2Status,
         gameNightStatus,
