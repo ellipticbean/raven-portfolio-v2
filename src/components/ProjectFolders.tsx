@@ -1,6 +1,5 @@
 "use client";
 
-import Image from "next/image";
 import Link from "next/link";
 import type { Project, ProjectCategory } from "@/data/projects";
 
@@ -42,20 +41,30 @@ export default function ProjectFolders({ projects }: { projects: Project[] }) {
             <span className="retro-folder-count mono">{String(folder.items.length).padStart(2, "0")} ITEMS</span>
             <span className="retro-folder-chevron" aria-hidden="true">＋</span>
           </summary>
-          <div className="retro-folder-items">
+          <div className="retro-file-list" role="list">
+            <div className="retro-file-head mono" aria-hidden="true">
+              <span>#</span><span>Name</span><span>Description</span><span>Built with</span><span />
+            </div>
             {folder.items.map((project, index) => (
-              <Link key={project.slug} href={`/projects/${project.slug}`} className={`retro-folder-card group ${project.slug === "scrobble-city" || project.isNew ? "retro-folder-featured" : ""}`}>
-                <div className="retro-folder-card-top mono"><span>{folder.marker}-{String(index + 1).padStart(2, "0")}</span><span>{project.isNew ? <b className="retro-new-badge">NEW</b> : category(project)}</span></div>
-                {project.media?.[0] && (
-                  <div className="retro-folder-image">
-                    <Image src={project.slug === "game-night-roulette" ? "/projects/game-night-roulette/result.png" : project.media[0].src} alt={project.media[0].alt} width={1200} height={675} unoptimized />
-                  </div>
-                )}
-                <p className="mono retro-folder-type">{project.type}</p>
-                <h3 className="retro-folder-project-title">{project.name}</h3>
-                <p className="retro-folder-project-description">{project.description}</p>
-                <div className="retro-folder-tags">{project.tech.slice(0, 5).map((tech) => <span key={tech}>{tech}</span>)}</div>
-                <span className="retro-folder-link mono">OPEN PROJECT ↗</span>
+              <Link
+                key={project.slug}
+                href={`/projects/${project.slug}`}
+                role="listitem"
+                className={`retro-file-row ${project.isNew ? "is-new" : ""}`}
+              >
+                <span className="retro-file-id mono">{folder.marker}-{String(index + 1).padStart(2, "0")}</span>
+                <span className="retro-file-main">
+                  <span className="retro-file-name">
+                    {project.name}
+                    {project.isNew && <b className="retro-new-badge mono">NEW</b>}
+                  </span>
+                  <span className="retro-file-type mono">{project.type}</span>
+                </span>
+                <span className="retro-file-desc">{project.description}</span>
+                <span className="retro-file-tags">
+                  {project.tech.slice(0, 3).map((tech) => <span key={tech}>{tech}</span>)}
+                </span>
+                <span className="retro-file-arrow" aria-hidden="true">↗</span>
               </Link>
             ))}
           </div>
