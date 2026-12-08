@@ -317,6 +317,75 @@ export const projects: Project[] = [
     },
 
     {
+        slug: "sims-challenge-roller",
+        category: "Websites",
+        name: "Sims Challenge Roller",
+        isNew: true,
+        type: "Web App",
+        description:
+            "A random challenge generator for The Sims 4. Roll a random Sim, a full legacy plan, a build challenge or a classic challenge, keep what you like and reroll the rest.",
+
+        tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+
+        status: "Live",
+        summary:
+            "For when you open The Sims and can't decide what to play. One click gives you a Sim, a legacy, a build or a challenge to try, and you can add your own mod content to the mix.",
+        features: [
+            "Random Sim with traits that never clash, an aspiration, career, star sign and a twist",
+            "Legacy plans from 1 to 10 generations, each with its own traits, career and twist",
+            "Build challenges with lot type, world, size, budget, style and a rule",
+            "Classic challenges like 100 Baby and Rags to Riches with a starting Sim",
+            "Keep any line and reroll the rest, or reroll one line at a time",
+            "Add your own mod traits, careers, worlds and challenges, saved in the browser",
+            "Copy a roll as text or share a link to the exact same roll",
+        ],
+        problem:
+            "Choosing what to play next in The Sims can take longer than playing. Challenge generators I found were either outdated or didn't know about mods.",
+        solution:
+            "A small page that rolls everything at once, lets you lock the parts you like, and mixes in whatever mod content you type in.",
+        metrics: [
+            { label: "Roll types", value: "4" },
+            { label: "Legacy length", value: "1–10 gens" },
+            { label: "Mod support", value: "Yes" },
+            { label: "Platform", value: "Web" },
+        ],
+        media: [
+            {
+                src: "/projects/sims-challenge-roller/roller-preview.png",
+                alt: "Sims Challenge Roller showing a random Sim with traits, aspiration, career, star sign and twist",
+                caption: "A random Sim roll, with keep and reroll on every line.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "No backend",
+                description:
+                    "One static page on GitHub Pages. Rolls use the browser's crypto random numbers, and shared rolls are packed into the link itself.",
+            },
+            {
+                title: "Conflict-aware traits",
+                description:
+                    "Trait rolls skip pairs the game won't allow together, like Good and Evil or Neat and Slob.",
+            },
+            {
+                title: "Your own content",
+                description:
+                    "Custom lists are stored in localStorage and merged into every roll, and can be switched off without deleting them.",
+            },
+        ],
+        links: [
+            {
+                label: "Roll a challenge",
+                href: "https://ellipticbean.github.io/sims-challenge-roller/",
+            },
+            {
+                label: "View Source",
+                href: "https://github.com/ellipticbean/sims-challenge-roller",
+            },
+        ],
+    },
+
+    {
         slug: "melo",
         category: "Bots",
         name: "Melo",

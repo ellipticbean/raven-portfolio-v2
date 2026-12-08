@@ -142,6 +142,7 @@ export async function GET() {
         scrobbleStatus,
         gardenStatus,
         toolkitStatus,
+        rollerStatus,
     ] = await Promise.all([
         checkHealthProject(
             "creator-commission-manager",
@@ -176,10 +177,17 @@ export async function GET() {
             "ellipticbean/S4ModToolkit",
             checkedAt
         ),
+        checkLiveProject(
+            "sims-challenge-roller",
+            "https://ellipticbean.github.io/sims-challenge-roller/",
+            "Live",
+            checkedAt
+        ),
     ]);
 
     const statuses: ProjectStatus[] = [
         toolkitStatus,
+        rollerStatus,
         scrobbleStatus,
         gardenStatus,
         { slug: "melo", status: "unknown", label: "In Development", checkedAt },
