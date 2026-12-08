@@ -10,7 +10,7 @@
     "dev:vinext": "vite dev --port 3001",
     "build:vinext": "vite build",
     "start:vinext": "vite preview",
-    "deploy:vinext": "vinext-cloudflare deploy --warm-cache",
+    "deploy:vinext": "vinext-cloudflare deploy --warm-cache || cf deploy --prebuilt --mode production --force",
     "deploy:response-store": "cf deploy --prebuilt --mode production --worker raven-portfolio-v2-response-store"
   },
   "dependencies": {
