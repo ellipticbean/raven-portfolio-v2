@@ -115,8 +115,8 @@ export default function Home() {
                 coder • crocheter • uhhhh
               </p>
               <p className="retro-profile-bio">
-                I build bots, web tools, and small projects for oddly specific
-                problems... now that my degree is obsolete :)
+                I make bots, websites, and little apps for the games I play...
+                now that my degree is obsolete :)
               </p>
               <Link className="retro-now-building mono" href="/projects/sims-challenge-roller">
                 <span className="retro-now-dot" aria-hidden="true" />
