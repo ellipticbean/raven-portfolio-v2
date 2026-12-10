@@ -190,9 +190,17 @@ export default function Home() {
 
           <div className="space-y-6 text-base leading-8 text-[var(--text-secondary)]">
             <p>
-              I spent six years in college studying computer science and
-              ended up building novelty bots, small websites, and tools for
-              the hobbies I spend most of my time on.
+              I&apos;m Raven. I spent six years in college after being told
+              computer science was the thing I should do, so naturally I
+              committed to it, finished the degree, and graduated into a
+              market that had become wildly overcrowded and increasingly
+              reshaped by AI.
+            </p>
+            <p>
+              Since finding an actual job in the field has been a bit of a
+              disaster, I mostly use my coding knowledge to make novelty bots,
+              small websites, and tools for the hobbies I spend most of my
+              time on.
             </p>
 
             <p>
