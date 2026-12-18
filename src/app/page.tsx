@@ -118,9 +118,9 @@ export default function Home() {
                 I make bots, websites, and little apps for the games I play...
                 now that my degree is obsolete :)
               </p>
-              <Link className="retro-now-building mono" href="/projects/discobee">
+              <Link className="retro-now-building mono" href="/projects/hivecheck">
                 <span className="retro-now-dot" aria-hidden="true" />
-                just released: DiscoBee ↗
+                just released: HiveCheck ↗
               </Link>
               <div className="retro-profile-actions">
                 <a className="retro-profile-button primary" href="#projects">

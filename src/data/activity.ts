@@ -12,6 +12,16 @@ export const activity: ActivityItem[] = [
   {
     date: "2026-12-18",
     type: "release",
+    title: "HiveCheck released",
+    description:
+      "Put out a small Ruby tool that checks my MusicBee library for missing album art and messy tags, with a report that draws the whole library as a shelf of album spines.",
+    project: "HiveCheck",
+    version: "v1.0.0",
+    href: "/projects/hivecheck",
+  },
+  {
+    date: "2026-12-18",
+    type: "release",
     title: "DiscoBee released",
     description:
       "Put out my own fork of the DiscordBee plugin for MusicBee, with album covers that load again, a \"Listening to\" status with a progress bar, and a rewritten Discord connection.",

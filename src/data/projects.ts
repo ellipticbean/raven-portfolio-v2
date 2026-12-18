@@ -45,6 +45,94 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        slug: "hivecheck",
+        category: "Desktop Apps",
+        name: "HiveCheck",
+        isNew: true,
+        type: "Command-line Tool",
+        description:
+            "A small Ruby tool that scans a music library for missing album art and messy tags, then makes a report you can work through album by album. Made for MusicBee, but it works on any music folder.",
+        tech: ["Ruby", "HTML/CSS", "JavaScript", "GitHub Actions"],
+        status: "Released",
+        summary:
+            "My music library has over 2,000 tracks. I wanted one list of every album with a missing cover, a tiny cover or tags that make MusicBee split it in two.",
+        features: [
+            "18 checks for album art, tags, album artists, track numbers and years",
+            "Reads MP3, FLAC, M4A, Ogg Vorbis, Opus, WAV and WMA",
+            "Finds covers embedded in the files or saved in the album folder",
+            "Report draws the whole library as a shelf of album spines",
+            "Filters, search and a \"how to fix it\" tip for every kind of problem",
+            "Tick albums off as done while you fix them",
+            "Optional CSV export for Excel or Google Sheets",
+            "Drag your music folder onto HiveCheck.cmd to run it",
+            "Only reads your files, never changes them",
+        ],
+        problem:
+            "MusicBee shows a blank square for albums without art and splits an album in two when its tracks disagree on the album artist. Finding those by scrolling through hundreds of albums takes forever.",
+        solution:
+            "HiveCheck reads the tags and cover art of every file, groups the tracks into albums and checks each album. Problems are sorted from serious to optional, so I can fix the missing covers first and leave the missing genres for later.",
+        metrics: [
+            { label: "Checks", value: "18" },
+            { label: "Formats", value: "7" },
+            { label: "Dependencies", value: "Ruby only" },
+            { label: "Price", value: "Free" },
+        ],
+        media: [
+            {
+                src: "/projects/hivecheck/report.png",
+                alt: "HiveCheck report with every album drawn as a spine on a dark shelf, colored red, amber or gray by how much work it needs, a filter list on the left and the albums to fix on the right",
+                caption: "An example report. Every album is a spine on the shelf, colored by how much work it needs. The library in this picture is made up.",
+            },
+            {
+                src: "/projects/hivecheck/phone.png",
+                alt: "The same report on a narrow phone screen, with a smaller shelf and the filters folded into one button",
+                caption: "The report also fits a phone screen.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "Reading tags without extra installs",
+                description:
+                    "HiveCheck ships with the wahwah tag reader inside it, plus a small add-on so it also finds cover art in Ogg and Opus files. Installing Ruby is the only setup.",
+            },
+            {
+                title: "Image sizes from the first few bytes",
+                description:
+                    "To flag small covers, HiveCheck reads the width and height straight from the JPEG, PNG, GIF, BMP or WebP header instead of loading the whole picture.",
+            },
+            {
+                title: "One file for the report",
+                description:
+                    "The report is a single HTML file with its data inside it. It opens offline, and the done checkboxes are saved in the browser.",
+            },
+            {
+                title: "A test library made of real files",
+                description:
+                    "A script builds a small library of real MP3, FLAC, M4A, Opus and Ogg files with one album for each kind of problem. GitHub Actions runs the tests on Windows and Linux.",
+            },
+        ],
+        challenges: [
+            {
+                title: "Too many false alarms",
+                description:
+                    "The first run on my own library flagged gaps in over 300 albums, mostly ones where I only have a few of the songs. Now gaps are only flagged on albums that are mostly complete, and covers count as small below 400px instead of 500px.",
+            },
+            {
+                title: "Windows line endings",
+                description:
+                    "The CSV export came out with doubled line breaks on Windows. Writing the file in binary mode fixed it.",
+            },
+        ],
+        lessons: [
+            "Running it on my real library showed which checks were too picky. The test library never could.",
+            "A report is only useful if most of what it flags is worth fixing.",
+        ],
+        links: [
+            { label: "Download", href: "https://github.com/ellipticbean/HiveCheck/releases/latest" },
+            { label: "GitHub", href: "https://github.com/ellipticbean/HiveCheck" },
+        ],
+    },
+    {
         slug: "discobee",
         category: "Desktop Apps",
         name: "DiscoBee",
