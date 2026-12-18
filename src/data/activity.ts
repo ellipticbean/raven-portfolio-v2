@@ -10,6 +10,16 @@ export type ActivityItem = {
 
 export const activity: ActivityItem[] = [
   {
+    date: "2026-12-18",
+    type: "release",
+    title: "DiscoBee released",
+    description:
+      "Put out my own fork of the DiscordBee plugin for MusicBee, with album covers that load again, a \"Listening to\" status with a progress bar, and a rewritten Discord connection.",
+    project: "DiscoBee",
+    version: "v1.0.0",
+    href: "/projects/discobee",
+  },
+  {
     date: "2026-12-08",
     type: "release",
     title: "Sims Challenge Roller launched",

@@ -45,6 +45,95 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        slug: "discobee",
+        category: "Desktop Apps",
+        name: "DiscoBee",
+        isNew: true,
+        type: "MusicBee Plugin",
+        description:
+            "A MusicBee plugin that shows what I'm playing on my Discord profile, with the album cover and a live progress bar. It's my own fork of DiscordBee, with the cover art and the Discord connection rebuilt.",
+        tech: ["C#", ".NET Framework", "WinForms", "Discord RPC", "GitHub Actions"],
+        status: "Released",
+        summary:
+            "DiscordBee stopped showing album covers, then stopped showing up on Discord at all. So I forked it and rebuilt the parts that broke.",
+        features: [
+            "\"Listening to\" status with the album cover and a progress bar",
+            "Finds covers on iTunes, Deezer and MusicBrainz by artist and album",
+            "Uploads MusicBee's own artwork when an album isn't found online",
+            "Remembers every cover, so each album is only looked up once",
+            "Choose what the member list shows: app name, artist or song",
+            "Custom text lines with placeholders for any tag",
+            "Optional profile button, like a Last.fm link for the song",
+            "Reconnects on its own when Discord restarts",
+            "Status window and log that show what Discord said back",
+            "A single DLL with nothing else to install",
+        ],
+        problem:
+            "DiscordBee uploaded every album cover to Imgur, and those covers stopped loading. The time bar broke after a Discord update, and the plugin hasn't been updated since 2023.",
+        solution:
+            "DiscoBee looks the cover up online by artist and album and gives Discord a direct link to it. It only uploads MusicBee's own artwork when nothing matches. I rewrote the Discord connection from scratch so it doesn't depend on outdated libraries.",
+        metrics: [
+            { label: "Platform", value: "Windows" },
+            { label: "Cover sources", value: "3 + upload" },
+            { label: "Dependencies", value: "None" },
+            { label: "Price", value: "Free" },
+        ],
+        media: [
+            {
+                src: "/projects/discobee/presence.png",
+                alt: "Discord activity card reading Listening to DiscoBee, showing the album cover of Tracks by The Clarks, the song Stay, and a progress bar at 00:12 of 04:04",
+                caption: "What shows on my Discord profile while MusicBee is playing.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "Talking to Discord directly",
+                description:
+                    "Instead of using an outdated library, DiscoBee speaks Discord's local pipe protocol itself: handshake, presence updates, ping/pong and reconnecting. When updates come in quickly, only the newest one is sent.",
+            },
+            {
+                title: "Matching covers by name",
+                description:
+                    "Artist and album names are cleaned up (accents, \"Deluxe Edition\", \"feat.\" credits) and scored, so a tribute album or \"Disc 2\" never beats the real album.",
+            },
+            {
+                title: "No extra DLLs",
+                description:
+                    "Everything uses what already comes with .NET Framework on Windows, so the whole plugin is one file you drop into MusicBee's Plugins folder.",
+            },
+            {
+                title: "Testing without Windows",
+                description:
+                    "A fake MusicBee feeds the real plugin code and a fake Discord sits on the other end of the pipe. 80 checks cover exactly what Discord would receive.",
+            },
+            {
+                title: "Automatic releases",
+                description:
+                    "A GitHub Actions workflow builds the plugin on Windows and publishes a download zip for every version tag.",
+            },
+        ],
+        challenges: [
+            {
+                title: "Fixing the time bar",
+                description:
+                    "The old plugin sent times in seconds, but Discord expects milliseconds. Sending milliseconds with both a start and an end time brought the progress bar back.",
+            },
+            {
+                title: "Noticing when you skip ahead",
+                description:
+                    "MusicBee doesn't send an event when you seek, so DiscoBee compares the clock with the player every two seconds and updates the bar when they drift apart.",
+            },
+        ],
+        lessons: [
+            "Logging what the other side actually replies saves a lot of guessing.",
+            "Open-source projects make a great head start, as long as the original author gets credit.",
+        ],
+        links: [
+            { label: "Download", href: "https://github.com/ellipticbean/DiscoBee/releases/latest" },
+            { label: "GitHub", href: "https://github.com/ellipticbean/DiscoBee" },
+        ],
+    },
+    {
         slug: "s4-mod-toolkit",
         category: "Desktop Apps",
         name: "S4 Mod Toolkit",

@@ -143,6 +143,7 @@ export async function GET() {
         gardenStatus,
         toolkitStatus,
         rollerStatus,
+        discobeeStatus,
     ] = await Promise.all([
         checkHealthProject(
             "creator-commission-manager",
@@ -183,9 +184,15 @@ export async function GET() {
             "Live",
             checkedAt
         ),
+        checkGitHubRelease(
+            "discobee",
+            "ellipticbean/DiscoBee",
+            checkedAt
+        ),
     ]);
 
     const statuses: ProjectStatus[] = [
+        discobeeStatus,
         toolkitStatus,
         rollerStatus,
         scrobbleStatus,
