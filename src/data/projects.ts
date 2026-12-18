@@ -80,13 +80,18 @@ export const projects: Project[] = [
         media: [
             {
                 src: "/projects/hivecheck/report.png",
-                alt: "HiveCheck report with every album drawn as a spine on a dark shelf, colored red, amber or gray by how much work it needs, a filter list on the left and the albums to fix on the right",
-                caption: "An example report. Every album is a spine on the shelf, colored by how much work it needs. The library in this picture is made up.",
+                alt: "HiveCheck report for my D:\\Music folder, 2,115 tracks in 924 albums, with every album drawn as a spine on a dark shelf colored red, amber or gray, filters on the left and the albums to fix on the right",
+                caption: "The report for my own library. Every album is a spine on the shelf, colored by how much work it needs.",
             },
             {
-                src: "/projects/hivecheck/phone.png",
-                alt: "The same report on a narrow phone screen, with a smaller shelf and the filters folded into one button",
-                caption: "The report also fits a phone screen.",
+                src: "/projects/hivecheck/filter.png",
+                alt: "The report showing only album artist problems, with a How to fix it tip in the sidebar and three Metallica files missing an album artist listed under the album",
+                caption: "Picking a kind of problem shows only those albums, with a tip on how to fix it and the files that need it.",
+            },
+            {
+                src: "/projects/hivecheck/terminal.png",
+                alt: "Command window after a scan: 2,115 tracks in 924 albums scanned in 13.6 seconds, a count of albums for each check, and the ten albums to look at first",
+                caption: "The command window shows a summary and the albums to fix first.",
             },
         ],
         technicalHighlights: [
