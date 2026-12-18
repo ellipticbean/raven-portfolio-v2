@@ -80,9 +80,24 @@ export const projects: Project[] = [
         ],
         media: [
             {
-                src: "/projects/discobee/presence.png",
-                alt: "Discord activity card reading Listening to DiscoBee, showing the album cover of Tracks by The Clarks, the song Stay, and a progress bar at 00:12 of 04:04",
-                caption: "What shows on my Discord profile while MusicBee is playing.",
+                src: "/projects/discobee/playing.png",
+                alt: "Discord activity card reading Listening to DiscoBee, with the Agents of Fortune album cover, the song (Don't Fear) The Reaper by Blue Öyster Cult, and a progress bar",
+                caption: "What shows on my Discord profile while a song plays: cover, song, artist, album and a progress bar.",
+            },
+            {
+                src: "/projects/discobee/paused.png",
+                alt: "The same Discord activity card while paused, with a pause icon on the album cover",
+                caption: "When I pause, a pause icon appears on the cover.",
+            },
+            {
+                src: "/projects/discobee/member-list.png",
+                alt: "Discord member list entry for Raven showing Blue Öyster Cult under the name",
+                caption: "In the member list, the artist shows right under my name.",
+            },
+            {
+                src: "/projects/discobee/settings.png",
+                alt: "DiscoBee settings window with a Discord-style preview of the activity card and options for activity type, album covers and more",
+                caption: "The settings window. The top half is laid out like the Discord card, so it's clear where each line ends up.",
             },
         ],
         technicalHighlights: [
