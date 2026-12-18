@@ -969,3 +969,129 @@ h1, h2, h3, .retro-brand {
   letter-spacing: .01em;
 }
 .retro-profile-copy h1 { font-weight: 500; letter-spacing: .01em; }
+
+/* =========================================================
+   TOOLS CHART (Skills Explorer)
+   One stacked bar per group, like a GitHub language card.
+   ========================================================= */
+
+.tools-window { overflow: hidden; box-shadow: var(--glass-shadow); }
+.tools-titlebar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 18px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--surface-2);
+  color: var(--accent-bright);
+  font-size: 12px;
+  font-weight: 700;
+}
+.tools-titlebar-note { color: var(--text-muted); font-weight: 400; }
+.tools-layout { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 0.95fr); }
+.tools-chart { padding: 26px 28px 28px; }
+.tools-group + .tools-group { margin-top: 28px; }
+.tools-group-name { margin: 0; color: var(--text-primary); font-size: 15px; font-weight: 600; }
+
+.tools-bar { display: flex; gap: 3px; height: 18px; margin-top: 10px; }
+.tools-segment {
+  flex-basis: 0;
+  min-width: 14px;
+  border-radius: 3px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .22);
+  cursor: pointer;
+  transition: transform var(--transition-fast), opacity var(--transition-fast), filter var(--transition-fast);
+}
+.tools-segment:hover { filter: brightness(1.12); transform: translateY(-2px); }
+.tools-bar:has(.is-selected) .tools-segment:not(.is-selected) { opacity: .6; }
+.tools-bar:has(.is-selected) .tools-segment:not(.is-selected):hover { opacity: .85; }
+.tools-segment.is-selected {
+  transform: translateY(-3px);
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .22), 0 0 0 2px var(--text-primary);
+}
+
+.tools-legend { display: flex; flex-wrap: wrap; gap: 2px 4px; margin: 10px 0 0 -8px; padding: 0; list-style: none; }
+.tools-legend button {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 4px 8px;
+  border: 1px solid transparent;
+  border-radius: 5px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 13px;
+  cursor: pointer;
+}
+.tools-legend button:hover { background: var(--surface-hover); color: var(--text-primary); }
+.tools-legend button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); color: var(--text-primary); }
+.tools-count { color: var(--text-muted); font-family: var(--font-geist-mono), Consolas, monospace; font-size: 11px; }
+.tools-swatch {
+  display: inline-block;
+  flex: none;
+  width: 10px;
+  height: 10px;
+  border-radius: 2px;
+  box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .25);
+}
+.tools-swatch-lg { width: 16px; height: 28px; margin-top: 3px; border-radius: 3px; }
+
+.tools-detail { padding: 26px 28px 20px; border-left: 1px solid var(--border-strong); background: rgba(0, 0, 0, .08); }
+html[data-theme="light"] .tools-detail { background: rgba(255, 255, 255, .35); }
+.tools-detail-head { display: flex; gap: 14px; align-items: flex-start; padding-bottom: 16px; }
+.tools-detail-name { margin: 0; color: var(--text-primary); font-size: 26px; font-weight: 600; letter-spacing: -.03em; line-height: 1.15; }
+.tools-detail-meta { margin: 4px 0 0; color: var(--text-muted); font-size: 14px; }
+.tools-projects { margin: 0; padding: 0; list-style: none; }
+.tools-project { padding: 14px 0 16px; border-top: 1px solid var(--border); }
+.tools-project-link {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 4px 16px;
+  margin: -6px -10px 0;
+  padding: 6px 10px;
+  border-radius: 6px;
+}
+.tools-project-link:hover { background: var(--surface-hover); }
+.tools-project-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 10px; }
+.tools-project-name { color: var(--text-primary); font-size: 16px; font-weight: 600; }
+.tools-project-link:hover .tools-project-name { color: var(--accent-bright); }
+.tools-project-type { color: var(--text-muted); font-size: 12.5px; }
+.tools-project-note { grid-column: 1; color: var(--text-secondary); font-size: 14px; line-height: 1.55; }
+.tools-project-arrow {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: center;
+  color: var(--text-muted);
+  transition: transform var(--transition-fast), color var(--transition-fast);
+}
+.tools-project-link:hover .tools-project-arrow { color: var(--accent); transform: translateX(3px); }
+.tools-also { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; margin-top: 8px; }
+.tools-also-label { margin-right: 2px; color: var(--text-muted); font-size: 12px; }
+.tools-also button {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 8px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  background: none;
+  color: var(--text-secondary);
+  font-size: 12px;
+  cursor: pointer;
+}
+.tools-also button:hover { border-color: var(--border-strong); color: var(--text-primary); }
+.tools-also .tools-swatch { width: 8px; height: 8px; }
+
+@media (max-width: 1023px) {
+  .tools-layout { grid-template-columns: 1fr; }
+  .tools-detail { border-left: 0; border-top: 1px solid var(--border-strong); scroll-margin-top: 16px; }
+}
+@media (max-width: 640px) {
+  .tools-chart, .tools-detail { padding-left: 18px; padding-right: 18px; }
+  .tools-titlebar-note { display: none; }
+}
+
+/* GitHub link in the profile window and the taskbar */
+.retro-taskbar-link { color: var(--text-secondary); text-decoration: none; }
+.retro-taskbar-link:hover { color: var(--accent-bright); }

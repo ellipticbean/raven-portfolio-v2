@@ -22,6 +22,8 @@ export type Project = {
     type: string;
     description: string;
     tech: string[];
+    // What each tool from `tech` was used for in this project (shown on the tools chart)
+    techNotes?: Record<string, string>;
     status: string;
     summary: string;
     features: string[];
@@ -53,6 +55,12 @@ export const projects: Project[] = [
         description:
             "A small Ruby tool that scans a music library for missing album art and messy tags, then makes a report you can work through album by album. Made for MusicBee, but it works on any music folder.",
         tech: ["Ruby", "HTML/CSS", "JavaScript", "GitHub Actions"],
+        techNotes: {
+            "Ruby": "The whole tool: reading tags, running the checks and writing the reports.",
+            "HTML/CSS": "The report, a single page that opens offline.",
+            "JavaScript": "The report's shelf, filters, search and done checkboxes.",
+            "GitHub Actions": "Runs the tests on Windows and Linux and publishes the download zip.",
+        },
         status: "Released",
         summary:
             "My music library has over 2,000 tracks. I wanted one list of every album with a missing cover, a tiny cover or tags that make MusicBee split it in two.",
@@ -146,6 +154,13 @@ export const projects: Project[] = [
         description:
             "A MusicBee plugin that shows what I'm playing on my Discord profile, with the album cover and a live progress bar. It's my own fork of DiscordBee, with the cover art and the Discord connection rebuilt.",
         tech: ["C#", ".NET Framework", "WinForms", "Discord RPC", "GitHub Actions"],
+        techNotes: {
+            "C#": "The whole plugin, from reading what MusicBee is playing to finding the cover.",
+            ".NET Framework": "What MusicBee plugins run on. DiscoBee only uses what comes with it, so it's a single DLL.",
+            "WinForms": "The settings window and the status window.",
+            "Discord RPC": "Talks to the Discord app over its local pipe to set the \"Listening to\" status.",
+            "GitHub Actions": "Builds the plugin on Windows and publishes a release for each new version.",
+        },
         status: "Released",
         summary:
             "DiscordBee stopped showing album covers, then stopped showing up on Discord at all. So I forked it and rebuilt the parts that broke.",
@@ -250,6 +265,12 @@ export const projects: Project[] = [
         description:
             "A free Sims 4 mod manager that keeps track of mods from any site, not just CurseForge. Comes with a health check, conflict finder, profiles, a 50/50 broken-mod finder and an error log reader.",
         tech: ["Python", "JavaScript", "HTML/CSS", "GitHub Actions"],
+        techNotes: {
+            "Python": "The local server, the .package reader and every mod check, using only the standard library.",
+            "JavaScript": "The interface: the mod list, filters, bulk editing and the downloads inbox.",
+            "HTML/CSS": "The whole interface lives in one HTML file that opens in the browser.",
+            "GitHub Actions": "Builds the Windows .exe with PyInstaller and publishes a release when the version changes.",
+        },
         status: "Released",
         summary:
             "My Mods folder had over 9,000 files and the usual mod manager only knew where the CurseForge ones came from. So I made my own that works with everything.",
@@ -348,6 +369,13 @@ export const projects: Project[] = [
         description:
             "A cozy, explorable pixel-art city generated from a listener's public Last.fm history. The top 100 artists become buildings across seven themed neighborhoods, with musical stories, time travel, collectible records, and playful comparisons.",
         tech: ["React", "TypeScript", "Vite", "Last.fm API", "GitHub Pages"],
+        techNotes: {
+            "React": "The city map, the buildings, the shops and the menus.",
+            "TypeScript": "The whole app, including turning artist ranks into the same city every time.",
+            "Vite": "Builds the app and runs it while I work on it.",
+            "Last.fm API": "Top artists and listening history that the city is built from.",
+            "GitHub Pages": "Hosts the site.",
+        },
         status: "Live Beta",
         summary:
             "Every artist is a building, and every scrobble tells a story. Scrobble City turns listening statistics into a tiny musical world worth exploring.",
@@ -442,6 +470,16 @@ export const projects: Project[] = [
             "Last.fm API",
             "GitHub Pages",
         ],
+        techNotes: {
+            "React": "The garden, plant details, time periods and demo mode.",
+            "TypeScript": "The frontend, including turning artist data into plants.",
+            "Vite": "Builds the frontend and runs it while I work on it.",
+            "Python": "A local service for XP calculations and other processing.",
+            "FastAPI": "The local service the garden talks to.",
+            "SQLite": "Keeps the sync history for reports.",
+            "Last.fm API": "Artist charts, weekly rankings and recent tracks.",
+            "GitHub Pages": "Hosts the frontend.",
+        },
 
         status: "Live",
         summary:
@@ -523,6 +561,11 @@ export const projects: Project[] = [
             "A random challenge generator for The Sims 4. Roll a random Sim, a full legacy plan, a build challenge or a classic challenge, keep what you like and reroll the rest.",
 
         tech: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
+        techNotes: {
+            "HTML/CSS": "The page and its layout.",
+            "JavaScript": "The rolls, the trait rules, locking lines and shareable links.",
+            "GitHub Pages": "Hosts the page. There's no backend at all.",
+        },
 
         status: "Live",
         summary:
@@ -590,6 +633,11 @@ export const projects: Project[] = [
         description:
             "A Last.fm companion bot for Discord, currently in development, focused on now-playing commands, listening stats, and server music discovery.",
         tech: ["TypeScript", "Discord.js", "Last.fm API"],
+        techNotes: {
+            "TypeScript": "The whole bot.",
+            "Discord.js": "Slash commands and replies in Discord.",
+            "Last.fm API": "Now playing, recent tracks and top artists, albums and tracks.",
+        },
         status: "In Development",
         summary:
             "A Gowon-inspired Last.fm Discord bot in development, built to recreate familiar music-stat commands and community features with a maintainable foundation.",
@@ -668,6 +716,11 @@ export const projects: Project[] = [
         description:
             "A complete commission workflow system for creators, including queues, requests, deadlines, payment tracking, private notes, and customer interactions.",
         tech: ["TypeScript", "Discord.js", "PostgreSQL"],
+        techNotes: {
+            "TypeScript": "The whole bot, including the commission workflow and reminders.",
+            "Discord.js": "Commands, buttons, forms, request panels and DMs.",
+            "PostgreSQL": "Stores queues, requests, payments, notes, reminders and server settings.",
+        },
         status: "Online",
         summary:
             "A Discord bot built to help artists, crafters, and other creators manage commissions directly inside their server.",
@@ -814,6 +867,11 @@ export const projects: Project[] = [
         description:
             "A Team Fortress 2 map discovery bot with game-mode filters, seasonal maps, server history, statistics, and map information.",
         tech: ["TypeScript", "Discord.js", "Steam"],
+        techNotes: {
+            "TypeScript": "The whole bot and its map list.",
+            "Discord.js": "Slash commands, autocomplete and the reroll buttons.",
+            "Steam": "Built around Team Fortress 2's maps, game modes and seasonal map pools.",
+        },
         status: "Online",
         summary:
             "A Discord bot designed to make choosing a Team Fortress 2 map faster and more fun.",
@@ -958,6 +1016,11 @@ export const projects: Project[] = [
             "Cloudflare Workers",
             "Steam API",
         ],
+        techNotes: {
+            "JavaScript": "The picker, filters, favorites and saved preferences.",
+            "Cloudflare Workers": "The backend for Steam sign-in, sessions and library requests.",
+            "Steam API": "Imports owned games, playtime and live player counts.",
+        },
         status: "Live",
         summary:
             "A web app that turns a Steam library into a personalized game picker, combining random selection with group-size and mood filters, Steam playtime, live player counts, favorites, and recent-pick history.",

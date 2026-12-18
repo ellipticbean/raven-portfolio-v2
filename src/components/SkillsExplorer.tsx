@@ -1,23 +1,98 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useRef, useState } from "react";
 import Link from "next/link";
 import { projects } from "@/data/projects";
+import {
+  FALLBACK_COLORS,
+  TOOL_GROUPS,
+  TOOLS,
+  toolName,
+  type ToolGroup,
+} from "@/data/tools";
+
+type Project = (typeof projects)[number];
+
+type ToolUse = { project: Project; note: string; others: string[] };
+
+type Tool = {
+  name: string;
+  group: ToolGroup;
+  color: string;
+  uses: ToolUse[];
+};
+
+// Every tool from every project's `tech` list, grouped like a GitHub
+// language card: one bar per group, each slice sized by how many projects use it.
+function buildTools() {
+  const byName = new Map<string, Tool>();
+  let fallback = 0;
+
+  for (const project of projects) {
+    const names = Array.from(new Set(project.tech.map(toolName)));
+
+    for (const name of names) {
+      let tool = byName.get(name);
+      if (!tool) {
+        const info = TOOLS[name];
+        tool = {
+          name,
+          group: info?.group ?? "Other tools",
+          color: info?.color ?? FALLBACK_COLORS[fallback++ % FALLBACK_COLORS.length],
+          uses: [],
+        };
+        byName.set(name, tool);
+      }
+
+      const original = project.tech.find((tech) => toolName(tech) === name) ?? name;
+      tool.uses.push({
+        project,
+        note:
+          project.techNotes?.[name] ??
+          project.techNotes?.[original] ??
+          project.description,
+        others: names.filter((other) => other !== name),
+      });
+    }
+  }
+
+  const tools = Array.from(byName.values());
+  const groups = TOOL_GROUPS.map((group) => ({
+    group,
+    tools: tools
+      .filter((tool) => tool.group === group)
+      .sort(
+        (a, b) =>
+          b.uses.length - a.uses.length ||
+          a.name.localeCompare(b.name, undefined, { sensitivity: "base" })
+      ),
+  })).filter((entry) => entry.tools.length > 0);
+
+  return { byName, groups, total: tools.length };
+}
+
+const plural = (n: number, word: string) => `${n} ${n === 1 ? word : `${word}s`}`;
+
+// The project list is static, so the chart data is worked out once.
+const { byName, groups, total } = buildTools();
 
 export default function SkillsExplorer() {
-  const technologies = useMemo(() => {
-    return Array.from(
-      new Set(projects.flatMap((project) => project.tech))
-    ).sort();
-  }, []);
+  const [selected, setSelected] = useState(groups[0]?.tools[0]?.name ?? "");
+  const detailRef = useRef<HTMLDivElement>(null);
 
-  const [selectedTechnology, setSelectedTechnology] = useState(
-    technologies[0] ?? ""
-  );
+  const tool = byName.get(selected);
 
-  const matchingProjects = projects.filter((project) =>
-    project.tech.includes(selectedTechnology)
-  );
+  const select = (name: string, fromChart: boolean) => {
+    setSelected(name);
+
+    // On narrow screens the details sit under the chart, so bring them into view.
+    const detail = detailRef.current;
+    if (!fromChart || !detail || window.matchMedia("(min-width: 1024px)").matches) return;
+    if (detail.getBoundingClientRect().top > window.innerHeight * 0.7) {
+      const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      detail.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+    }
+  };
 
   return (
     <section
@@ -36,101 +111,102 @@ export default function SkillsExplorer() {
         </div>
 
         <p className="max-w-xl text-base leading-8 text-[var(--text-secondary)]">
-          Instead of arbitrary skill ratings, explore the technologies behind
-          my actual projects and see where I&apos;ve used each one.
+          Instead of arbitrary skill ratings, here&apos;s what my projects are
+          actually built with. Each slice is sized by how many projects use
+          that tool. Pick one to see where I used it and what for.
         </p>
       </div>
 
-      <div className="grid gap-5 lg:grid-cols-[0.8fr_1.2fr]">
-        <div className="glass-panel rounded-[var(--radius-lg)] p-4">
-          <div className="mb-3 px-3 py-2">
-            <p className="mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-              Technologies
-            </p>
-          </div>
-
-          <div className="grid gap-1 sm:grid-cols-2 lg:grid-cols-1">
-            {technologies.map((technology) => {
-              const count = projects.filter((project) =>
-                project.tech.includes(technology)
-              ).length;
-
-              const active = selectedTechnology === technology;
-
-              return (
-                <button
-                  key={technology}
-                  type="button"
-                  onClick={() => setSelectedTechnology(technology)}
-                  className={`flex w-full items-center justify-between rounded-xl px-4 py-3 text-left transition ${
-                    active
-                      ? "bg-[var(--accent-soft)] text-white"
-                      : "text-[var(--text-secondary)] hover:bg-[var(--surface-hover)] hover:text-white"
-                  }`}
-                >
-                  <span className="text-sm font-medium">
-                    {technology}
-                  </span>
-
-                  <span
-                    className={`mono text-[10px] ${
-                      active
-                        ? "text-accent-bright"
-                        : "text-[var(--text-muted)]"
-                    }`}
-                  >
-                    {String(count).padStart(2, "0")}
-                  </span>
-                </button>
-              );
-            })}
-          </div>
+      <div className="glass-panel tools-window rounded-[var(--radius-lg)]">
+        <div className="tools-titlebar mono">
+          <span>Raven / tools</span>
+          <span className="tools-titlebar-note">
+            {plural(total, "tool")} in {plural(projects.length, "project")}
+          </span>
         </div>
 
-        <div className="glass-panel overflow-hidden rounded-[var(--radius-lg)]">
-          <div className="border-b border-[var(--border)] px-6 py-5">
-            <p className="mono text-[10px] uppercase tracking-[0.18em] text-[var(--text-muted)]">
-              Selected Technology
-            </p>
+        <div className="tools-layout">
+          <div className="tools-chart">
+            {groups.map(({ group, tools }) => (
+              <div key={group} className="tools-group">
+                <h3 className="tools-group-name">{group}</h3>
 
-            <div className="mt-2 flex items-end justify-between gap-6">
-              <h3 className="text-2xl font-semibold tracking-[-0.03em] text-white">
-                {selectedTechnology}
-              </h3>
-
-              <span className="mono text-[10px] uppercase tracking-[0.14em] text-accent">
-                {matchingProjects.length}{" "}
-                {matchingProjects.length === 1 ? "project" : "projects"}
-              </span>
-            </div>
-          </div>
-
-          <div className="p-3">
-            {matchingProjects.map((project) => (
-              <Link
-                key={project.slug}
-                href={`/projects/${project.slug}`}
-                className="group flex items-center justify-between gap-6 rounded-xl px-4 py-5 transition hover:bg-[var(--surface-hover)]"
-              >
-                <div>
-                  <p className="mono text-[10px] uppercase tracking-[0.14em] text-accent">
-                    {project.type}
-                  </p>
-
-                  <h4 className="mt-2 text-base font-medium text-white">
-                    {project.name}
-                  </h4>
-
-                  <p className="mt-2 max-w-xl text-xs leading-6 text-[var(--text-muted)]">
-                    {project.description}
-                  </p>
+                <div className="tools-bar" aria-hidden="true">
+                  {tools.map((item) => (
+                    <span
+                      key={item.name}
+                      className={`tools-segment${item.name === selected ? " is-selected" : ""}`}
+                      style={{ flexGrow: item.uses.length, background: item.color }}
+                      title={`${item.name}: ${plural(item.uses.length, "project")}`}
+                      onClick={() => select(item.name, true)}
+                    />
+                  ))}
                 </div>
 
-                <span className="mono shrink-0 text-sm text-[var(--text-muted)] transition group-hover:translate-x-1 group-hover:text-accent">
-                  →
-                </span>
-              </Link>
+                <ul className="tools-legend">
+                  {tools.map((item) => (
+                    <li key={item.name}>
+                      <button
+                        type="button"
+                        aria-pressed={item.name === selected}
+                        aria-label={`${item.name}, ${plural(item.uses.length, "project")}`}
+                        onClick={() => select(item.name, true)}
+                      >
+                        <i className="tools-swatch" style={{ background: item.color }} />
+                        <span>{item.name}</span>
+                        <span className="tools-count">{item.uses.length}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              </div>
             ))}
+          </div>
+
+          <div ref={detailRef} className="tools-detail" aria-live="polite">
+            {tool && (
+              <>
+                <div className="tools-detail-head">
+                  <i className="tools-swatch tools-swatch-lg" style={{ background: tool.color }} />
+                  <div>
+                    <h3 className="tools-detail-name">{tool.name}</h3>
+                    <p className="tools-detail-meta">
+                      Used in {plural(tool.uses.length, "project")}
+                    </p>
+                  </div>
+                </div>
+
+                <ul className="tools-projects">
+                  {tool.uses.map(({ project, note, others }) => (
+                    <li key={project.slug} className="tools-project">
+                      <Link href={`/projects/${project.slug}`} className="tools-project-link group">
+                        <span className="tools-project-top">
+                          <span className="tools-project-name">{project.name}</span>
+                          <span className="tools-project-type">{project.type}</span>
+                        </span>
+                        <span className="tools-project-note">{note}</span>
+                        <span className="tools-project-arrow" aria-hidden="true">→</span>
+                      </Link>
+
+                      {others.length > 0 && (
+                        <div className="tools-also">
+                          <span className="tools-also-label">With</span>
+                          {others.map((name) => {
+                            const other = byName.get(name);
+                            return (
+                              <button key={name} type="button" onClick={() => select(name, false)}>
+                                <i className="tools-swatch" style={{ background: other?.color }} />
+                                {name}
+                              </button>
+                            );
+                          })}
+                        </div>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
           </div>
         </div>
       </div>

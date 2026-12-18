@@ -129,6 +129,14 @@ export default function Home() {
                 <a className="retro-profile-button" href="#contact">
                   get in touch
                 </a>
+                <a
+                  className="retro-profile-button"
+                  href="https://github.com/ellipticbean"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  github ↗
+                </a>
               </div>
             </div>
           </div>
@@ -237,6 +245,16 @@ export default function Home() {
               >
                 ravenberries@proton.me
               </a>
+              . You can also find my code on{" "}
+              <a
+                href="https://github.com/ellipticbean"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent transition hover:text-accent-bright"
+              >
+                GitHub
+              </a>
+              .
             </p>
           </div>
         </div>
@@ -245,6 +263,14 @@ export default function Home() {
       <footer className="page-container retro-taskbar">
         <a href="#top" className="retro-start mono">▣ start</a>
         <span className="retro-taskbar-item mono">raven.exe</span>
+        <a
+          className="retro-taskbar-item retro-taskbar-link mono"
+          href="https://github.com/ellipticbean"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          github
+        </a>
         <span className="retro-taskbar-note">Built by Raven. Handmade on the internet ✦</span>
         <TaskbarClock />
       </footer>
