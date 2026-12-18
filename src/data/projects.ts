@@ -47,6 +47,86 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        slug: "guestbook",
+        category: "Websites",
+        name: "Guestbook",
+        isNew: true,
+        type: "PHP Web App",
+        description:
+            "An old-school guestbook for this portfolio, written in PHP. Visitors leave a name, an optional website and a note, and I publish and reply to each one.",
+        tech: ["PHP", "SQLite", "HTML/CSS", "JavaScript", "GitHub Actions", "InfinityFree"],
+        techNotes: {
+            "PHP": "The whole guestbook: the sign form, the spam checks, the admin page and the JSON feed.",
+            "SQLite": "Keeps every note in one small file, so there's no database server to set up.",
+            "HTML/CSS": "The cream window over the pixel forest, matching this portfolio.",
+            "JavaScript": "One small script that asks before deleting a note.",
+            "GitHub Actions": "Runs the tests on two PHP versions for every change.",
+            "InfinityFree": "Free PHP hosting, since Cloudflare Workers can't run PHP.",
+        },
+        status: "Live",
+        summary:
+            "Personal sites used to have guestbooks, and mine has a retro desktop look, so it needed one. Cloudflare Workers can't run PHP, so it lives on its own free host.",
+        features: [
+            "Sign form with name, optional website and message",
+            "New notes wait until I publish them",
+            "My replies show under each note",
+            "Spam protection without a captcha",
+            "Visitors' IP addresses are never stored",
+            "Everything visitors type is shown safely, never as code",
+            "Notes in a single SQLite file",
+            "JSON feed of the latest notes",
+        ],
+        problem:
+            "A guestbook is open to anyone on the internet, so it has to keep out spam bots and stop anyone from sneaking code onto the page, without making real visitors solve a captcha.",
+        solution:
+            "Bots get caught by a hidden field only they fill in, a minimum time on the page and a signed form token. People can sign once a minute and five times a day, and every note waits for me to publish it.",
+        metrics: [
+            { label: "Language", value: "PHP 8" },
+            { label: "Database", value: "SQLite" },
+            { label: "Tests", value: "33 checks" },
+            { label: "Price", value: "Free" },
+        ],
+        media: [
+            {
+                src: "/projects/guestbook/admin.png",
+                alt: "The guestbook's admin page in a cream window with a green title bar, showing one waiting note with a reply box and Save reply, Publish, Hide and Delete buttons",
+                caption: "The admin page, where I publish, hide and reply to notes.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "Spam protection without a captcha",
+                description:
+                    "The form carries a signed timestamp, so notes sent too fast or with a forged form are dropped, and a hidden field catches bots that fill in everything.",
+            },
+            {
+                title: "Private by default",
+                description:
+                    "IP addresses are only kept as a scrambled hash for the rate limits, and the settings and notes folders are locked away from the web.",
+            },
+            {
+                title: "Tested on a real server",
+                description:
+                    "A test script runs the guestbook on PHP's built-in server and checks signing, the spam filters, safe display, the admin page and the JSON feed.",
+            },
+        ],
+        challenges: [
+            {
+                title: "Hosting PHP next to a Workers site",
+                description:
+                    "This portfolio runs on Cloudflare Workers, which can't run PHP, so the guestbook lives on a free PHP host and the portfolio links to it.",
+            },
+        ],
+        lessons: [
+            "Anything open to the whole internet needs spam protection from day one.",
+            "Old-school tools like PHP and SQLite are still a quick way to put something small online.",
+        ],
+        links: [
+            { label: "Sign it", href: "https://ellipticbean.page.gd/" },
+            { label: "GitHub", href: "https://github.com/ellipticbean/guestbook" },
+        ],
+    },
+    {
         slug: "hivecheck",
         category: "Desktop Apps",
         name: "HiveCheck",

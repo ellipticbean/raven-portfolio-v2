@@ -32,6 +32,7 @@ export const TOOLS: Record<string, { group: ToolGroup; color: string }> = {
     Python: { group: "Languages", color: "#3572a5" },
     "C#": { group: "Languages", color: "#178600" },
     Ruby: { group: "Languages", color: "#9b2335" },
+    PHP: { group: "Languages", color: "#7a86c2" },
 
     "Discord.js": { group: "Frameworks & libraries", color: "#5865f2" },
     React: { group: "Frameworks & libraries", color: "#61dafb" },
@@ -50,6 +51,7 @@ export const TOOLS: Record<string, { group: ToolGroup; color: string }> = {
     "GitHub Actions": { group: "Hosting & automation", color: "#2088ff" },
     "GitHub Pages": { group: "Hosting & automation", color: "#a371f7" },
     "Cloudflare Workers": { group: "Hosting & automation", color: "#f38020" },
+    InfinityFree: { group: "Hosting & automation", color: "#2fb5a0" },
 };
 
 export const FALLBACK_COLORS = ["#f2a054", "#a5d88e", "#69d7e8", "#e9bd79", "#c792ea", "#f27676"];

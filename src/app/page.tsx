@@ -118,9 +118,9 @@ export default function Home() {
                 I make bots, websites, and little apps for the games I play...
                 now that my degree is obsolete :)
               </p>
-              <Link className="retro-now-building mono" href="/projects/hivecheck">
+              <Link className="retro-now-building mono" href="/projects/guestbook">
                 <span className="retro-now-dot" aria-hidden="true" />
-                just released: HiveCheck ↗
+                just released: Guestbook ↗
               </Link>
               <div className="retro-profile-actions">
                 <a className="retro-profile-button primary" href="#projects">
@@ -254,6 +254,15 @@ export default function Home() {
               >
                 GitHub
               </a>
+              , or just say hi in my{" "}
+              <a
+                href="https://ellipticbean.page.gd/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-accent transition hover:text-accent-bright"
+              >
+                guestbook
+              </a>
               .
             </p>
           </div>
@@ -270,6 +279,14 @@ export default function Home() {
           rel="noopener noreferrer"
         >
           github
+        </a>
+        <a
+          className="retro-taskbar-item retro-taskbar-link mono"
+          href="https://ellipticbean.page.gd/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          guestbook
         </a>
         <span className="retro-taskbar-note">Built by Raven. Handmade on the internet ✦</span>
         <TaskbarClock />

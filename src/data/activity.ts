@@ -12,6 +12,16 @@ export const activity: ActivityItem[] = [
   {
     date: "2026-12-18",
     type: "release",
+    title: "Guestbook is live",
+    description:
+      "Added an old-school PHP guestbook to the portfolio. Visitors can leave a note, and I publish and reply to each one.",
+    project: "Guestbook",
+    version: "v1.0.0",
+    href: "/projects/guestbook",
+  },
+  {
+    date: "2026-12-18",
+    type: "release",
     title: "HiveCheck released",
     description:
       "Put out a small Ruby tool that checks my MusicBee library for missing album art and messy tags, with a report that draws the whole library as a shelf of album spines.",
