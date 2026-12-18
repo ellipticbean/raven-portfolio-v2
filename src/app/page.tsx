@@ -137,6 +137,14 @@ export default function Home() {
                 >
                   github ↗
                 </a>
+                <a
+                  className="retro-profile-button"
+                  href="https://ellipticbean.page.gd/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  sign my guestbook ↗
+                </a>
               </div>
             </div>
           </div>
