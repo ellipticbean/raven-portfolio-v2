@@ -88,6 +88,11 @@ export const projects: Project[] = [
         ],
         media: [
             {
+                src: "/projects/guestbook/guestbook.png",
+                alt: "The guestbook page: a cream window with a green title bar titled Guestbook, a short invitation to leave a note, and a sign form with name, optional website and message boxes",
+                caption: "The guestbook, ready for its first note.",
+            },
+            {
                 src: "/projects/guestbook/admin.png",
                 alt: "The guestbook's admin page in a cream window with a green title bar, showing one waiting note with a reply box and Save reply, Publish, Hide and Delete buttons",
                 caption: "The admin page, where I publish, hide and reply to notes.",
