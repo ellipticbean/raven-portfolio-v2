@@ -92,8 +92,7 @@ export default function Home() {
                 coder • crocheter • uhhhh
               </p>
               <p className="retro-profile-bio">
-                I make bots, websites, and little apps for the games I play...
-                now that my degree is obsolete :)
+                I make bots, websites, and random apps for myself. Certified AI slop hater.
               </p>
               <Link className="retro-now-building mono" href="/projects/popcornfilmz-premid">
                 <span className="retro-now-dot" aria-hidden="true" />
