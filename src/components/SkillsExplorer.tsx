@@ -95,31 +95,19 @@ export default function SkillsExplorer() {
   };
 
   return (
-    <section
-      id="skills"
-      className="page-container border-t border-[var(--border)] py-28"
-    >
-      <div className="mb-12 grid gap-8 lg:grid-cols-[0.8fr_1.2fr]">
-        <div>
-          <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
-            Skills Explorer
-          </p>
-
-          <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-            Tools I actually use.
-          </h2>
-        </div>
-
-        <p className="max-w-xl text-base leading-8 text-[var(--text-secondary)]">
-          Instead of arbitrary skill ratings, here&apos;s what my projects are
-          actually built with. Each slice is sized by how many projects use
-          that tool. Pick one to see where I used it and what for.
+    <section id="skills" className="page-container section-block">
+      <div className="section-head">
+        <h2>What I build with</h2>
+        <p>
+          No made-up skill bars, just what my projects actually use. The bigger
+          the slice, the more projects use it. Pick one to see where I used it
+          and what for.
         </p>
       </div>
 
-      <div className="glass-panel tools-window rounded-[var(--radius-lg)]">
+      <div className="win tools-window">
         <div className="tools-titlebar mono">
-          <span>Raven / tools</span>
+          <span>C:\Users\Raven\Tools</span>
           <span className="tools-titlebar-note">
             {plural(total, "tool")} in {plural(projects.length, "project")}
           </span>

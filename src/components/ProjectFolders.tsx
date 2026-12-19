@@ -6,10 +6,10 @@ import type { Project, ProjectCategory } from "@/data/projects";
 type Folder = { name: ProjectCategory; marker: string; description: string };
 
 const folders: Folder[] = [
-  { name: "Bots", marker: "01", description: "Bots, automation, and community tools." },
-  { name: "Websites", marker: "02", description: "Interactive websites and browser-based experiments." },
-  { name: "Desktop Apps", marker: "03", description: "Programs you download and run on your own computer." },
-  { name: "Other Projects", marker: "04", description: "A home for experiments that don’t fit the folders above." },
+  { name: "Bots", marker: "01", description: "Discord bots and other things that run on their own." },
+  { name: "Websites", marker: "02", description: "Sites and little web toys you open in a browser." },
+  { name: "Desktop Apps", marker: "03", description: "Programs you download and run on your computer." },
+  { name: "Other Projects", marker: "04", description: "Add-ons, plugins and things that don’t fit anywhere else." },
 ];
 
 function category(project: Project): ProjectCategory {
@@ -33,7 +33,7 @@ export default function ProjectFolders({ projects }: { projects: Project[] }) {
               <span className="retro-folder-description">{folder.description}</span>
             </span>
             {folder.items.some((project) => project.isNew) && <span className="retro-new-badge mono">NEW</span>}
-            <span className="retro-folder-count mono">{String(folder.items.length).padStart(2, "0")} ITEMS</span>
+            <span className="retro-folder-count mono">{folder.items.length} {folder.items.length === 1 ? "item" : "items"}</span>
             <span className="retro-folder-chevron" aria-hidden="true">＋</span>
           </summary>
           <div className="retro-file-list" role="list">

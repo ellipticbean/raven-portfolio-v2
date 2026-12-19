@@ -10,6 +10,16 @@ export type ActivityItem = {
 
 export const activity: ActivityItem[] = [
   {
+    date: "2026-12-19",
+    type: "project",
+    title: "Sent a PopcornFilmz activity to PreMiD",
+    description:
+      "Wrote a PreMiD activity that shows what I'm watching on PopcornFilmz in my Discord status, and opened a pull request to add it to PreMiD's store.",
+    project: "PopcornFilmz for PreMiD",
+    version: "v1.0.0",
+    href: "/projects/popcornfilmz-premid",
+  },
+  {
     date: "2026-12-18",
     type: "release",
     title: "Guestbook is live",

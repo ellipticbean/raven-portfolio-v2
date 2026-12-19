@@ -49,7 +49,7 @@ export default function ThemeToggle() {
       aria-label={switchingToLight ? "Switch to light mode" : "Switch to dark mode"}
       aria-pressed={theme === "light"}
       title={switchingToLight ? "Light mode" : "Dark mode"}
-      className="mono inline-flex items-center gap-2 rounded-lg border border-[var(--border)] bg-[var(--surface-1)] px-3 py-2 text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+      className="menu-button"
     >
       {switchingToLight ? (
         <svg

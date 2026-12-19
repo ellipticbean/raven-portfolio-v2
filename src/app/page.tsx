@@ -11,6 +11,11 @@ import Fireflies from "@/components/Fireflies";
 import RevealOnScroll from "@/components/RevealOnScroll";
 import TaskbarClock from "@/components/TaskbarClock";
 import { projects } from "@/data/projects";
+import { activity } from "@/data/activity";
+
+const lastUpdated = new Intl.DateTimeFormat("en-US", { month: "short", day: "numeric", year: "numeric" }).format(
+  new Date(`${activity.map((item) => item.date).sort().at(-1)}T00:00:00`),
+);
 
 
 export default function Home() {
@@ -18,7 +23,7 @@ export default function Home() {
     <main className="min-h-screen overflow-hidden">
       <Fireflies />
       <RevealOnScroll />
-      <header className="page-container retro-site-header flex h-20 items-center justify-between">
+      <header className="page-container retro-site-header flex items-center justify-between">
         <a
           href="#top"
           className="mono retro-brand text-sm font-semibold tracking-[0.22em] text-white"
@@ -26,40 +31,12 @@ export default function Home() {
           RAVEN<span className="text-accent">.</span>
         </a>
 
-        <nav className="portfolio-nav hidden items-center gap-8 text-sm text-[var(--text-secondary)] md:flex">
-          <a
-            href="#projects"
-            className="transition-colors hover:text-white"
-          >
-            Projects
-          </a>
-
-          <a
-            href="#skills"
-            className="transition-colors hover:text-white"
-          >
-            Skills
-          </a>
-
-          <a
-            href="#activity"
-            className="transition-colors hover:text-white"
-          >
-            Activity
-          </a>
-          <a
-            href="#about"
-            className="transition-colors hover:text-white"
-          >
-            About
-          </a>
-
-          <a
-            href="#contact"
-            className="transition-colors hover:text-white"
-          >
-            Contact
-          </a>
+        <nav className="portfolio-nav hidden items-center md:flex" aria-label="Sections">
+          <a href="#projects"><u>P</u>rojects</a>
+          <a href="#skills"><u>T</u>ools</a>
+          <a href="#activity"><u>C</u>hangelog</a>
+          <a href="#about"><u>A</u>bout</a>
+          <a href="#contact"><u>S</u>ay hi</a>
         </nav>
 
         <div className="flex items-center gap-2">
@@ -73,7 +50,7 @@ export default function Home() {
         <div className="retro-profile-window vine-panel overflow-hidden">
           <div className="retro-profile-titlebar mono">
             <span>Raven / profile</span>
-            <span aria-hidden="true">□ ─ ×</span>
+            <span className="win-controls" aria-hidden="true">_□×</span>
           </div>
 
           {/* Decorative hanging vines */}
@@ -118,9 +95,9 @@ export default function Home() {
                 I make bots, websites, and little apps for the games I play...
                 now that my degree is obsolete :)
               </p>
-              <Link className="retro-now-building mono" href="/projects/guestbook">
+              <Link className="retro-now-building mono" href="/projects/popcornfilmz-premid">
                 <span className="retro-now-dot" aria-hidden="true" />
-                just released: Guestbook ↗
+                new: PopcornFilmz activity for PreMiD ↗
               </Link>
               <div className="retro-profile-actions">
                 <a className="retro-profile-button primary" href="#projects">
@@ -160,28 +137,24 @@ export default function Home() {
         </details>
       </section>
 
-      <section
-        id="projects"
-        className="page-container border-t border-[var(--border)] py-28"
-      >
-        <div data-reveal className="mb-12 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-          <div>
-            <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
-              C:\\Users\\Raven\\Projects
-            </p>
-
-            <h2 className="mt-4 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-              Things I&apos;ve built.
-            </h2>
-          </div>
-
-          <p className="max-w-md text-sm leading-7 text-[var(--text-secondary)]">
-            Bots, utilities, experiments, and web projects built around real
-            problems and ideas I wanted to explore.
+      <section id="projects" className="page-container section-block">
+        <div data-reveal className="section-head">
+          <h2>Stuff I&apos;ve made</h2>
+          <p>
+            Bots, websites and desktop apps, sorted into folders. Open a folder
+            to see what&apos;s inside.
           </p>
         </div>
 
-        <ProjectFolders projects={projects} />
+        <div className="win">
+          <div className="win-titlebar mono">
+            <span>C:\Users\Raven\Projects</span>
+            <span className="win-controls" aria-hidden="true">_□×</span>
+          </div>
+          <div className="win-body">
+            <ProjectFolders projects={projects} />
+          </div>
+        </div>
       </section>
       <div data-reveal>
         <SkillsExplorer />
@@ -189,63 +162,69 @@ export default function Home() {
       <div data-reveal>
         <ActivityTimeline />
       </div>
-      <section
-        id="about"
-        className="page-container border-t border-[var(--border)] py-28"
-      >
-        <div data-reveal className="grid gap-12 lg:grid-cols-2">
-          <div>
-            <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
-              C:\\Users\\Raven\\About
-            </p>
+      <section id="about" className="page-container section-block">
+        <div data-reveal className="section-head">
+          <h2>About me</h2>
+        </div>
 
-            <h2 className="mt-4 max-w-xl text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-              A little about me.
-            </h2>
+        <div data-reveal className="about-wrap">
+          <div className="win win-paper">
+            <div className="win-titlebar mono">
+              <span>about_me.txt - Notepad</span>
+              <span className="win-controls" aria-hidden="true">_□×</span>
+            </div>
+            <div className="notepad-menu" aria-hidden="true">
+              <span>File</span>
+              <span>Edit</span>
+              <span>Format</span>
+              <span>Help</span>
+            </div>
+            <div className="win-body">
+              <p>
+                I spent six years in college studying computer science and
+                ended up building novelty bots, small websites, and tools for
+                the hobbies I spend most of my time on.
+              </p>
+              <p>
+                Outside of coding, I like crocheting, gaming, and collecting
+                old books and magazines. I&apos;m usually bouncing between a few
+                projects at once, and this portfolio is where I keep them all.
+              </p>
+            </div>
           </div>
 
-          <div className="space-y-6 text-base leading-8 text-[var(--text-secondary)]">
-            <p>
-              I spent six years in college studying computer science and
-              ended up building novelty bots, small websites, and tools for
-              the hobbies I spend most of my time on.
-            </p>
-
-            <p>
-              Outside of coding, I like crocheting, gaming, and collecting
-              old books and magazines. I&apos;m usually bouncing between a few
-              projects at once, and this portfolio is where I keep them all.
-            </p>
-          </div>
+          <aside className="sticky-note" aria-label="Things I'm into">
+            <h3>things i&apos;m into</h3>
+            <ul>
+              <li>crochet</li>
+              <li>the sims 4</li>
+              <li>tf2</li>
+              <li>music (and tidy tags)</li>
+              <li>old books &amp; magazines</li>
+            </ul>
+          </aside>
         </div>
       </section>
 
-      <section
-        id="contact"
-        className="page-container border-t border-[var(--border)] py-28"
-      >
-        <div data-reveal className="glass-panel relative overflow-hidden rounded-[var(--radius-xl)] p-8 sm:p-12">
-          <div className="absolute right-0 top-0 h-64 w-64 translate-x-1/3 -translate-y-1/3 rounded-full bg-accent opacity-10 blur-[90px]" />
+      <section id="contact" className="page-container section-block">
+        <div data-reveal className="section-head">
+          <h2>Say hi</h2>
+          <p>
+            I&apos;m open to making custom Discord bots, websites, small tools and
+            automations. Tell me a bit about what you have in mind and we can
+            figure out the details.
+          </p>
+        </div>
 
-          <div className="relative max-w-2xl">
-            <p className="mono text-xs uppercase tracking-[0.2em] text-accent">
-              Contact
-            </p>
-
-            <h2 className="mt-5 text-3xl font-semibold tracking-[-0.04em] text-white sm:text-5xl">
-              Have a project in mind?
-            </h2>
-
-            <p className="mt-6 text-base leading-8 text-[var(--text-secondary)]">
-              I&apos;m open to building custom Discord bots, websites, web tools,
-              and automations. Tell me a little about what you&apos;re looking for
-              and we can talk through the details.
-            </p>
-
-            <div className="mt-10">
+        <div data-reveal className="win max-w-3xl">
+          <div className="win-titlebar mono">
+            <span>new_message.txt</span>
+            <span className="win-controls" aria-hidden="true">_□×</span>
+          </div>
+          <div className="p-6 sm:p-8">
+            <div className="max-w-2xl">
               <ProjectInquiryForm />
-            </div>
-            <p className="mt-6 text-sm text-[var(--text-muted)]">
+              <p className="mt-6 text-sm text-[var(--text-muted)]">
               Prefer a normal email?{" "}
               <a
                 href="mailto:ravenberries@proton.me"
@@ -272,10 +251,33 @@ export default function Home() {
                 guestbook
               </a>
               .
-            </p>
+              </p>
+            </div>
           </div>
         </div>
       </section>
+
+      <div className="page-container">
+        <div className="badge-row">
+          <a className="badge-88 badge-guestbook" href="https://ellipticbean.page.gd/" target="_blank" rel="noopener noreferrer">
+            <span className="b-icon" aria-hidden="true">✎</span>
+            <span className="b-text">guestbook<small>sign it!</small></span>
+          </a>
+          <a className="badge-88 badge-github" href="https://github.com/ellipticbean" target="_blank" rel="noopener noreferrer">
+            <span className="b-icon" aria-hidden="true">★</span>
+            <span className="b-text">github<small>my code</small></span>
+          </a>
+          <a className="badge-88 badge-mail" href="mailto:ravenberries@proton.me">
+            <span className="b-icon" aria-hidden="true">✉</span>
+            <span className="b-text">email<small>say hi</small></span>
+          </a>
+          <a className="badge-88 badge-raven" href="#top">
+            <span className="b-icon" aria-hidden="true">✦</span>
+            <span className="b-text">raven.exe<small>back to top</small></span>
+          </a>
+        </div>
+        <p className="last-updated mono">last updated {lastUpdated}</p>
+      </div>
 
       <footer className="page-container retro-taskbar">
         <a href="#top" className="retro-start mono">▣ start</a>

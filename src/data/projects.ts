@@ -47,6 +47,102 @@ export type Project = {
 
 export const projects: Project[] = [
     {
+        slug: "popcornfilmz-premid",
+        category: "Other Projects",
+        name: "PopcornFilmz for PreMiD",
+        isNew: true,
+        type: "PreMiD Activity",
+        description:
+            "Shows what I'm watching on PopcornFilmz in my Discord status: the movie or show, the episode, the poster and how much time is left. Sent to PreMiD so anyone can add it from their store.",
+        tech: ["TypeScript", "PreMiD", "Discord RPC"],
+        techNotes: {
+            "TypeScript": "The whole activity: reading the page and the video player, cleaning up titles and picking the right poster.",
+            "PreMiD": "The browser extension that runs the activity. Its command-line tool builds it, checks it and reloads it while I test.",
+            "Discord RPC": "PreMiD passes the status to the Discord app as \"Watching\", with a play/pause icon and a progress bar.",
+        },
+        status: "In review",
+        summary:
+            "I already use PreMiD to show what I'm doing on other sites, but PopcornFilmz didn't have an activity. So I wrote one and sent it to PreMiD's official collection.",
+        features: [
+            "\"Watching\" status with the title, poster and time left",
+            "Season and episode for shows",
+            "Play and pause icons that follow the player",
+            "Browsing, search, genre and movie pages get their own status",
+            "Privacy mode that hides what I'm watching",
+            "Settings for covers, timestamps, browsing status and a link button",
+            "Uses PreMiD's shared translations, so it works in other languages",
+        ],
+        problem:
+            "The video plays inside an embedded player from another site, so the PopcornFilmz page can't see it. The site also switches movies without reloading, which leaves the last movie's poster and details behind.",
+        solution:
+            "A second script runs inside the player and passes the playback back to the activity. Titles come from the tab title, cleaned up, and a poster is only used when it's labelled with what's actually playing. Anything left over from the last movie gets ignored.",
+        metrics: [
+            { label: "Language", value: "TypeScript" },
+            { label: "Settings", value: "6" },
+            { label: "Status", value: "In review" },
+            { label: "Price", value: "Free" },
+        ],
+        media: [
+            {
+                src: "/projects/popcornfilmz-premid/watching.png",
+                alt: "Discord activity card reading Watching PopcornFilmz, with the popcorn logo, the movie Hershey and a progress bar at 07:37 of 1:47:54",
+                caption: "Watching a movie: the title, a play icon and how far in I am.",
+            },
+            {
+                src: "/projects/popcornfilmz-premid/privacy.png",
+                alt: "Discord activity card reading Watching PopcornFilmz and Watching a series, with a progress bar and no title",
+                caption: "Privacy mode hides the title but keeps the progress bar.",
+            },
+            {
+                src: "/projects/popcornfilmz-premid/browsing.png",
+                alt: "Discord activity card reading Watching PopcornFilmz and Viewing home page, with a timer at 0:05",
+                caption: "An early test while browsing the home page.",
+            },
+        ],
+        technicalHighlights: [
+            {
+                title: "Reading a player on another site",
+                description:
+                    "The movie plays in a frame from another site that the page can't look inside. A small script runs in that frame, finds the main video (skipping short ads) and sends its time, length and pause state to the activity.",
+            },
+            {
+                title: "Clean titles",
+                description:
+                    "Tab titles like \"Watch Hershey online on PopcornFilmz\" become just \"Hershey\". Season and episode numbers come from the address or the title, in whatever format the page uses.",
+            },
+            {
+                title: "Never the wrong poster",
+                description:
+                    "The activity remembers which movie each image belonged to, so a poster left over from the last movie is never shown for the next one. If nothing matches, it shows the PopcornFilmz logo instead.",
+            },
+            {
+                title: "Passing PreMiD's checks",
+                description:
+                    "PreMiD's validator, linting, a DMCA check and an automated code review all run on every change. I fixed everything the review flagged before it went to the maintainers.",
+            },
+        ],
+        challenges: [
+            {
+                title: "A site that blocks developer tools",
+                description:
+                    "PopcornFilmz blocks the browser's developer tools, so I couldn't just inspect the player. I had the activity print the player's address in my own Discord status instead, then locked it to that site.",
+            },
+            {
+                title: "Switching movies without reloading",
+                description:
+                    "Going from one movie to the next kept the old poster and the old timer for a few seconds. The fix ignores the previous player for a moment and only trusts images labelled with the new title.",
+            },
+        ],
+        lessons: [
+            "Testing on the real site caught things no amount of guessing would have.",
+            "Contributing to someone else's project means following their rules exactly, down to the commit messages.",
+        ],
+        links: [
+            { label: "Pull request", href: "https://github.com/PreMiD/Activities/pull/11665" },
+            { label: "Source", href: "https://github.com/ellipticbean/Activities/tree/feat/popcornfilmz/websites/P/PopcornFilmz" },
+        ],
+    },
+    {
         slug: "guestbook",
         category: "Websites",
         name: "Guestbook",

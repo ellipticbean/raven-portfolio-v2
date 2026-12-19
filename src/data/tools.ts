@@ -40,6 +40,7 @@ export const TOOLS: Record<string, { group: ToolGroup; color: string }> = {
     FastAPI: { group: "Frameworks & libraries", color: "#05998b" },
     ".NET Framework": { group: "Frameworks & libraries", color: "#6d4ce0" },
     WinForms: { group: "Frameworks & libraries", color: "#8fa3b8" },
+    PreMiD: { group: "Frameworks & libraries", color: "#c77dff" },
 
     "Last.fm API": { group: "Services & data", color: "#d51007" },
     "Discord RPC": { group: "Services & data", color: "#8891f2" },

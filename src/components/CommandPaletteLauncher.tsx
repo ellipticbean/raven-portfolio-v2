@@ -29,10 +29,11 @@ export default function CommandPaletteLauncher() {
       <button
         type="button"
         onClick={() => setOpen(true)}
-        aria-label="Open command palette"
-        className="mono rounded-lg border border-[var(--border)] bg-[var(--surface-1)] px-3 py-2 text-xs text-[var(--text-secondary)] transition hover:border-[var(--border-strong)] hover:text-white"
+        aria-label="Search the site (Ctrl+K)"
+        title="Search the site (Ctrl+K)"
+        className="menu-button"
       >
-        Ctrl K
+        <span aria-hidden="true">⌕</span> find
       </button>
 
       {open && (
