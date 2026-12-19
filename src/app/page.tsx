@@ -211,7 +211,8 @@ export default function Home() {
           <p>
             I&apos;m open to making custom Discord bots, websites, small tools and
             automations. Tell me a bit about what you have in mind and we can
-            figure out the details.
+            figure out the details. I will NOT use AI for my code, so don&apos;t even ask.
+            The only AI used is for pull requests and such, like coderabbit.
           </p>
         </div>
 
