@@ -71,18 +71,20 @@ async function checkLiveProject(
     slug: string,
     url: string,
     liveLabel: string,
-    checkedAt: string
+    checkedAt: string,
+    alsoLive: number[] = []
 ): Promise<ProjectStatus> {
     try {
         const response = await fetch(url, {
             cache: "no-store",
             signal: AbortSignal.timeout(5000),
         });
+        const isLive = response.ok || alsoLive.includes(response.status);
 
         return {
             slug,
-            status: response.ok ? "live" : "offline",
-            label: response.ok ? liveLabel : "Offline",
+            status: isLive ? "live" : "offline",
+            label: isLive ? liveLabel : "Offline",
             checkedAt,
         };
     } catch {
@@ -132,6 +134,43 @@ async function checkGitHubRelease(
     }
 }
 
+// PreMiD activities live in PreMiD/Activities. Until the pull request is merged the
+// activity's metadata.json isn't on their main branch, so it's still in review.
+async function checkPreMiDActivity(
+    slug: string,
+    folder: string,
+    checkedAt: string
+): Promise<ProjectStatus> {
+    try {
+        const response = await fetch(
+            `https://raw.githubusercontent.com/PreMiD/Activities/main/websites/${folder}/metadata.json`,
+            {
+                cache: "no-store",
+                headers: { "User-Agent": "raven-portfolio-status" },
+                signal: AbortSignal.timeout(5000),
+            }
+        );
+
+        if (response.ok) {
+            const metadata = (await response.json()) as { version?: string };
+            return {
+                slug,
+                status: "live",
+                label: metadata.version ? `Released v${metadata.version}` : "Released",
+                checkedAt,
+            };
+        }
+
+        if (response.status === 404) {
+            return { slug, status: "degraded", label: "In review", checkedAt };
+        }
+
+        return { slug, status: "unknown", label: "Unknown", checkedAt };
+    } catch {
+        return { slug, status: "unknown", label: "Unknown", checkedAt };
+    }
+}
+
 export async function GET() {
     const checkedAt = new Date().toISOString();
 
@@ -145,6 +184,8 @@ export async function GET() {
         rollerStatus,
         discobeeStatus,
         hivecheckStatus,
+        guestbookStatus,
+        premidStatus,
     ] = await Promise.all([
         checkHealthProject(
             "creator-commission-manager",
@@ -195,9 +236,25 @@ export async function GET() {
             "ellipticbean/HiveCheck",
             checkedAt
         ),
+        // InfinityFree answers non-browser visitors with a bot check (sometimes a 403),
+        // which still means the site is up.
+        checkLiveProject(
+            "guestbook",
+            "https://ellipticbean.page.gd/",
+            "Live",
+            checkedAt,
+            [403]
+        ),
+        checkPreMiDActivity(
+            "popcornfilmz-premid",
+            "P/PopcornFilmz",
+            checkedAt
+        ),
     ]);
 
     const statuses: ProjectStatus[] = [
+        premidStatus,
+        guestbookStatus,
         hivecheckStatus,
         discobeeStatus,
         toolkitStatus,
